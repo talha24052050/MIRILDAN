@@ -27,9 +27,9 @@ Piyasadaki mood tracker uygulamalarının çoğu kullanıcıyı sürekli takip e
 
 ## 🛠️ Teknoloji Stack
 
-- **Framework:** Flutter 3.24+
-- **State:** Riverpod 2.x
-- **Database:** Isar 3.x (yerel)
+- **Framework:** Flutter 3.41 (Dart 3.11)
+- **State:** Riverpod 3.x (riverpod_generator)
+- **Database:** sqflite (yerel)
 - **Navigation:** go_router
 - **Auth:** Firebase (Google + Apple + Email — isteğe bağlı)
 - **Mimari:** Feature-first + Clean Architecture
@@ -48,25 +48,37 @@ Piyasadaki mood tracker uygulamalarının çoğu kullanıcıyı sürekli takip e
 
 ## 📋 Geliştirme Durumu
 
-**Versiyon:** v1.0 (Geliştirme aşamasında)
-
-Bu proje 13 aşamada geliştirilmektedir. Güncel durum için `CURRENT_PHASE.md` dosyasına bak.
+**Versiyon:** v1.0 — Tüm aşamalar tamamlandı 🎉
 
 ### Aşamalar
 
 - [x] **1.** PRD + Teknik Karar Dokümanı
-- [ ] **2.** Tasarım Sistemi ve Mockup'lar
-- [ ] **3.** Proje İskeleti ve Temel Mimari
-- [ ] **4.** Veri Modeli ve Yerel Depolama
-- [ ] **5.** Ana Ekran: Kayıt Butonu ve Ses Kaydı
-- [ ] **6.** Renk ve Metin Ekleme Akışı
-- [ ] **7.** Kayıt Listesi, Oynatma ve Filtreleme
-- [ ] **8.** Galaxy Görünümü
-- [ ] **9.** Onboarding ve Hesap Sistemi
-- [ ] **10.** Bildirimler, Ayarlar, Tema
-- [ ] **11.** Streak/Rozet Sistemi
-- [ ] **12.** Paylaşım Özelliği
-- [ ] **13.** Dil + Tablet + Son Cilalama
+- [x] **2.** Tasarım Sistemi ve Mockup'lar
+- [x] **3.** Proje İskeleti ve Temel Mimari
+- [x] **4.** Veri Modeli ve Yerel Depolama
+- [x] **5.** Ana Ekran: Kayıt Butonu ve Ses Kaydı
+- [x] **6.** Renk ve Metin Ekleme Akışı
+- [x] **7.** Kayıt Listesi, Oynatma ve Filtreleme
+- [x] **8.** Galaxy Görünümü
+- [x] **9.** Onboarding ve Hesap Sistemi
+- [x] **10.** Bildirimler, Ayarlar, Tema
+- [x] **11.** Gizli rozetler *(streak yok; baskı kurmayan, kendiliğinden ortaya çıkan 8 rozet)*
+- [x] **12.** Paylaşım Özelliği
+- [x] **13.** Çok Dilli Destek + Tablet Optimizasyonu + Son Cilalama
+- [x] **14.** Stabilizasyon: hata düzeltmeleri ve PRD'deki eksik MVP özellikleri
+
+### Yerelde çalıştırma
+
+Üretilen dosyalar (`*.g.dart`, `*.freezed.dart`) repoda tutulmaz; klonladıktan sonra:
+
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter gen-l10n
+flutter analyze && flutter test
+```
+
+Firebase (isteğe bağlı hesap) için `flutterfire configure` ile config dosyaları eklenmelidir; eklenmezse uygulama misafir modda çalışır.
 
 ---
 
@@ -75,7 +87,7 @@ Bu proje 13 aşamada geliştirilmektedir. Güncel durum için `CURRENT_PHASE.md`
 - [PRD (Ürün Gereksinim Dokümanı)](docs/Mirildan_PRD_v1.0.docx)
 - [Teknik Karar Dokümanı](docs/Mirildan_Teknik_Karar_Dokumani_v1.0.docx)
 - [Claude Code Talimatları](CLAUDE.md)
-- [Mevcut Aşama](CURRENT_PHASE.md)
+- [Değişiklik Günlüğü](CHANGELOG.md)
 
 ---
 
