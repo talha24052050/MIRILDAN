@@ -7,7 +7,9 @@ import '../../../core/constants/app_spacing.dart';
 import '../../../core/constants/app_text_styles.dart';
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/widgets/entry_filter_sheet.dart';
 import '../../../data/models/entry.dart';
+import '../../list_view/providers/list_view_providers.dart';
 import '../providers/galaxy_providers.dart';
 import 'galaxy_painter.dart';
 import 'widgets/entry_detail_sheet.dart';
@@ -29,8 +31,6 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
   late final AnimationController _pulseController;
   GalaxyPainter? _lastPainter;
 
-  GoRouter? _router;
-
   @override
   void initState() {
     super.initState();
@@ -38,51 +38,36 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
       vsync: this,
       duration: const Duration(milliseconds: 1500),
     )..repeat(reverse: true);
-    // Context hazır olunca router listener'ı kaydet (test ortamında GoRouter olmayabilir)
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _router = GoRouter.maybeOf(context);
-      _router?.routerDelegate.addListener(_onRouteChange);
-    });
-  }
-
-  void _onRouteChange() {
-    final location =
-        _router?.routerDelegate.currentConfiguration.uri.path ?? '';
-    if (location == AppRoutes.galaxy && mounted) {
-      ref.invalidate(galaxyEntriesProvider);
-    }
+    // Not: kayıt eklenince/silinince entriesRevisionProvider artar ve
+    // galaxyEntriesProvider kendiliğinden yenilenir.
   }
 
   @override
   void dispose() {
-    _router?.routerDelegate.removeListener(_onRouteChange);
     _transformController.dispose();
     _pulseController.dispose();
     super.dispose();
   }
 
-  void _onTapUp(TapUpDetails details, List<Entry> entries) {
+  // Dokunma ve uzun basma aynı detay sayfasını açar (PRD: uzun bas →
+  // sil / renk değiştir / paylaş; hepsi detay sayfasında).
+  void _openAt(Offset localPosition) {
     if (_lastPainter == null) return;
 
     // Dokunulan noktayı InteractiveViewer'ın dönüşüm matrisine göre hesapla
     final matrix = _transformController.value;
     final inverted = Matrix4.inverted(matrix);
-    final local = MatrixUtils.transformPoint(inverted, details.localPosition);
+    final local = MatrixUtils.transformPoint(inverted, localPosition);
 
     const hitRadius = 20.0;
     for (final dot in _lastPainter!.dots) {
       if ((dot.position - local).distance <= hitRadius) {
         setState(() => _highlightedId = dot.entry.id);
-        EntryDetailSheet.show(
-          context,
-          dot.entry,
-          onDeleted: () {
-            if (!mounted) return;
-            setState(() => _highlightedId = null);
-            ref.invalidate(galaxyEntriesProvider);
-          },
-        ).then((_) {
-          if (mounted) setState(() => _highlightedId = null);
+        EntryDetailSheet.show(context, dot.entry).then((_) {
+          if (!mounted) return;
+          // Galakside oynatıcı çubuğu yok; sayfa kapanınca ses de durur.
+          ref.read(playerProvider.notifier).stop();
+          setState(() => _highlightedId = null);
         });
         return;
       }
@@ -93,6 +78,7 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
   @override
   Widget build(BuildContext context) {
     final entriesAsync = ref.watch(galaxyEntriesProvider);
+    final filter = ref.watch(galaxyFilterProvider);
 
     return Scaffold(
       backgroundColor: context.palette.background,
@@ -101,6 +87,25 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
+          IconButton(
+            tooltip: context.l10n.filterTitle,
+            icon: Badge(
+              isLabelVisible: filter.isActive,
+              backgroundColor: AppColors.accent,
+              smallSize: 8,
+              child: Icon(Icons.tune_rounded, color: context.palette.onSurface),
+            ),
+            onPressed: () => EntryFilterSheet.show(
+              context,
+              initial: filter,
+              onChanged: (f) {
+                final n = ref.read(galaxyFilterProvider.notifier);
+                n.setColor(f.color);
+                n.setType(f.type);
+                n.setPeriod(f.period);
+              },
+            ),
+          ),
           IconButton(
             icon: Icon(Icons.list_rounded, color: context.palette.onSurface),
             onPressed: () => context.push(AppRoutes.listView),
@@ -127,7 +132,7 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
             ),
           ),
         ),
-        data: (entries) => entries.isEmpty
+        data: (entries) => entries.isEmpty && !filter.isActive
             ? _EmptyState(onRecord: () => context.push(AppRoutes.record))
             : _GalaxyCanvas(
                 entries: entries,
@@ -135,7 +140,8 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
                 pulseController: _pulseController,
                 transformController: _transformController,
                 onPainterBuilt: (p) => _lastPainter = p,
-                onTapUp: (d) => _onTapUp(d, entries),
+                onTapUp: (d) => _openAt(d.localPosition),
+                onLongPress: (d) => _openAt(d.localPosition),
                 onRecord: () => context.push(AppRoutes.record),
               ),
       ),
@@ -153,6 +159,7 @@ class _GalaxyCanvas extends StatelessWidget {
     required this.transformController,
     required this.onPainterBuilt,
     required this.onTapUp,
+    required this.onLongPress,
     required this.onRecord,
   });
 
@@ -162,6 +169,7 @@ class _GalaxyCanvas extends StatelessWidget {
   final TransformationController transformController;
   final void Function(GalaxyPainter) onPainterBuilt;
   final void Function(TapUpDetails) onTapUp;
+  final void Function(LongPressStartDetails) onLongPress;
   final VoidCallback onRecord;
 
   @override
@@ -195,6 +203,7 @@ class _GalaxyCanvas extends StatelessWidget {
               onPainterBuilt(painter);
               return GestureDetector(
                 onTapUp: onTapUp,
+                onLongPressStart: onLongPress,
                 child: InteractiveViewer(
                   transformationController: transformController,
                   minScale: 0.5,

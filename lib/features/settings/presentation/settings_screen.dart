@@ -4,12 +4,22 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/localization/l10n_extensions.dart';
+import '../../../core/constants/emotion_colors.dart';
+import '../../../core/providers/date_display_provider.dart';
+import '../../../core/providers/entries_providers.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/providers/theme_provider.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../data/repositories/preferences_repository.dart';
+import '../../../core/utils/entry_date_formatter.dart';
+import '../../../data/models/entry.dart';
+import '../../../data/repositories/entry_repository.dart';
+import '../../../data/services/badge_service.dart';
+import '../../list_view/providers/list_view_providers.dart';
+import '../data/data_export_service.dart';
+import '../data/data_reset_service.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../providers/notification_provider.dart';
+import '../providers/settings_data_providers.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -29,6 +39,7 @@ class SettingsScreen extends ConsumerWidget {
           _SectionHeader(l10n.settingsAppearanceSection),
           _ThemeTile(current: themeType),
           _LanguageTile(current: locale.languageCode),
+          const _DateDisplayTile(),
           _SectionHeader(l10n.settingsNotificationsSection),
           SwitchListTile(
             title: Text(l10n.settingsNotifications),
@@ -85,7 +96,17 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => context.push('/auth'),
             ),
           ),
+          _SectionHeader(l10n.settingsStatsSection),
+          const _StatsTile(),
+          _SectionHeader(l10n.settingsBadgesSection),
+          const _BadgesTile(),
           _SectionHeader(l10n.settingsDataSection),
+          ListTile(
+            leading: const Icon(Icons.ios_share_outlined),
+            title: Text(l10n.settingsExport),
+            subtitle: Text(l10n.settingsExportSubtitle),
+            onTap: () => _export(context),
+          ),
           ListTile(
             leading: const Icon(Icons.delete_outline),
             title: Text(l10n.settingsDeleteAll),
@@ -162,10 +183,36 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
-    if (confirmed == true && context.mounted) {
-      await PreferencesRepository().clear();
-      if (context.mounted) context.go('/onboarding');
+    if (confirmed != true || !context.mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    final doneText = l10n.settingsDeleteAllDone;
+    final router = GoRouter.of(context);
+
+    await ref.read(playerProvider.notifier).stop();
+    await DataResetService.deleteEverything();
+
+    // Bellekteki tercihleri ve kayıt listelerini sıfırla
+    ref.invalidate(themeProvider);
+    ref.invalidate(localeProvider);
+    ref.invalidate(dateDisplayProvider);
+    ref.invalidate(notificationProvider);
+    ref.invalidate(onboardingCompletedProvider);
+    ref.read(entriesRevisionProvider.notifier).bump();
+
+    router.go('/onboarding');
+    messenger.showSnackBar(SnackBar(content: Text(doneText)));
+  }
+
+  Future<void> _export(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final emptyText = context.l10n.settingsExportEmpty;
+    final entries = await EntryRepository().getAll();
+    if (entries.isEmpty) {
+      messenger.showSnackBar(SnackBar(content: Text(emptyText)));
+      return;
     }
+    await DataExportService.shareAsFile(entries);
   }
 }
 
@@ -287,7 +334,9 @@ class _LanguageTile extends ConsumerWidget {
           groupValue: current,
           onChanged: (v) {
             if (v != null) {
-              ref.read(localeProvider.notifier).setLanguageCode(v);
+              ref.read(localeProvider.notifier).setLanguageCode(v).then((_) {
+                ref.read(notificationProvider.notifier).refreshLanguage();
+              });
               Navigator.pop(ctx);
             }
           },
@@ -300,6 +349,165 @@ class _LanguageTile extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _DateDisplayTile extends ConsumerWidget {
+  const _DateDisplayTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final current = ref.watch(dateDisplayProvider);
+    final labels = {
+      DateDisplay.exact: l10n.dateFormatExact,
+      DateDisplay.relative: l10n.dateFormatRelative,
+      DateDisplay.month: l10n.dateFormatMonthOnly,
+    };
+    return ListTile(
+      leading: const Icon(Icons.event_outlined),
+      title: Text(l10n.settingsDateFormat),
+      trailing: Text(
+        labels[current]!,
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
+      onTap: () => showModalBottomSheet<void>(
+        context: context,
+        builder: (ctx) => SafeArea(
+          child: RadioGroup<DateDisplay>(
+            groupValue: current,
+            onChanged: (v) {
+              if (v != null) {
+                ref.read(dateDisplayProvider.notifier).setDisplay(v);
+                Navigator.pop(ctx);
+              }
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: DateDisplay.values
+                  .map(
+                    (d) => RadioListTile<DateDisplay>(
+                      title: Text(labels[d]!),
+                      value: d,
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StatsTile extends ConsumerWidget {
+  const _StatsTile();
+
+  // Renk dağılımı çubuğunun yüksekliği
+  static const double _barHeight = 10;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final stats = ref.watch(entryStatsProvider).value;
+    if (stats == null) return const SizedBox.shrink();
+
+    final ordered = EmotionColor.values
+        .map((e) => (e, stats.byColor[EntryColor.values.byName(e.name)] ?? 0))
+        .where((p) => p.$2 > 0)
+        .toList();
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.settingsStatsTotal(stats.total),
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          if (stats.total > 0) ...[
+            const SizedBox(height: AppSpacing.sm),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(_barHeight / 2),
+              child: SizedBox(
+                height: _barHeight,
+                child: Row(
+                  children: [
+                    for (final (color, count) in ordered)
+                      Expanded(
+                        flex: count,
+                        child: Container(color: color.color),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.md,
+              runSpacing: AppSpacing.xs,
+              children: [
+                for (final (color, count) in ordered)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: color.color,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Text(
+                        '${color.label(l10n)} $count',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _BadgesTile extends ConsumerWidget {
+  const _BadgesTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final earned = ref.watch(earnedBadgesProvider).value ?? const [];
+    final hidden = BadgeId.values.length - earned.length;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final badge in earned)
+          ListTile(
+            leading: const Icon(Icons.auto_awesome_outlined),
+            title: Text(badge.title(l10n)),
+            subtitle: Text(badge.description(l10n)),
+          ),
+        ListTile(
+          leading: const Icon(Icons.lock_outline),
+          title: Text(
+            earned.isEmpty
+                ? l10n.badgesNoneYet
+                : l10n.badgesHiddenCount(hidden),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+        ),
+      ],
     );
   }
 }

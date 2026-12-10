@@ -10,6 +10,7 @@ import '../../../core/constants/app_text_styles.dart';
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../data/models/entry.dart';
+import '../../../core/providers/entries_providers.dart';
 import '../providers/list_view_providers.dart';
 import 'widgets/date_group_header.dart';
 import 'widgets/entry_list_tile.dart';
@@ -28,7 +29,10 @@ class ListViewScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final entriesAsync = ref.watch(filteredEntriesProvider);
+    final hidden = ref.watch(hiddenEntryIdsProvider);
+    final entriesAsync = ref
+        .watch(filteredEntriesProvider)
+        .whenData((list) => list.where((e) => !hidden.contains(e.id)).toList());
     final currentlyPlayingId = ref.watch(playerProvider);
 
     ref.listen<AsyncValue<List<Entry>>>(filteredEntriesProvider, (_, next) {
@@ -67,6 +71,13 @@ class ListViewScreen extends ConsumerWidget {
             color: context.palette.onSurface,
           ),
         ),
+        actions: [
+          IconButton(
+            tooltip: l10n.recordShuffle,
+            icon: Icon(Icons.shuffle_rounded, color: context.palette.onSurface),
+            onPressed: () => _shuffle(context, ref, entriesAsync.value),
+          ),
+        ],
       ),
       // Stack: liste tam ekran, FilterBar + MiniPlayerBar üste bindirilir
       body: Stack(
@@ -103,6 +114,22 @@ class ListViewScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+}
+
+// Görünen kayıtlar içinden ses olanları rastgele sırayla çalar (PRD 3.4)
+Future<void> _shuffle(
+  BuildContext context,
+  WidgetRef ref,
+  List<Entry>? entries,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final emptyText = context.l10n.shuffleEmpty;
+  final started = await ref
+      .read(playerProvider.notifier)
+      .shuffle(entries ?? const []);
+  if (!started) {
+    messenger.showSnackBar(SnackBar(content: Text(emptyText)));
   }
 }
 

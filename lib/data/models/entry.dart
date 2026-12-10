@@ -18,6 +18,8 @@ abstract class Entry with _$Entry {
     int? audioDurationMs,
     String? text,
     String? note,
+    // Kaydın kaç kez dinlendiği (PRD 3.4)
+    @Default(0) int playCount,
   }) = _Entry;
 
   factory Entry.fromJson(Map<String, dynamic> json) => _$EntryFromJson(json);

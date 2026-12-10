@@ -1,8 +1,6 @@
 {
   "@@locale": "tr",
-
   "appName": "Mırıldan",
-
   "onboarding1Title": "Mırıldan'a\nHoş Geldin.",
   "onboarding1Subtitle": "Duygularını yakala, takip etme.",
   "onboarding2Title": "Konuş ya da yaz,\nbir renk seç.",
@@ -13,10 +11,8 @@
   "onboardingStart": "Başla",
   "onboardingCreateAccount": "Hesap Oluştur",
   "onboardingSkip": "Şimdi değil",
-
   "galaxyEmpty": "İlk fısıltını bırak...",
   "galaxyEmptySubtitle": "Bir şeyler hissediyorsan buradayız.",
-
   "recordHold": "Konuşmak için basılı tut",
   "recordRelease": "Bırak, bitir.",
   "recordWrite": "Yaz",
@@ -37,7 +33,6 @@
   "recordCancelConfirmBodyColorPicker": "Bu an kaydedilmeyecek. Emin misin?",
   "recordCancelConfirmYes": "Evet, iptal et",
   "recordCancelConfirmNo": "Hayır, devam et",
-
   "emotionYellow": "Enerji",
   "emotionBlue": "Sakin",
   "emotionRed": "Öfke",
@@ -46,10 +41,8 @@
   "emotionGray": "Boş",
   "emotionPink": "Sevgi",
   "emotionOrange": "Heyecan",
-
   "notifMissed7Days": "Seni özledik. Bir şeyler bırakmak ister misin?",
   "notifMissed30Days": "Mırıldan hala burada. Ne zaman istersen döneriz.",
-
   "listViewTitle": "Kayıtlar",
   "listViewEmpty": "Henüz kayıt yok.",
   "listViewEmptySubtitle": "Ne zaman istersen buradayız.",
@@ -63,7 +56,6 @@
   "listViewDeleteCancel": "Vazgeç",
   "listViewToday": "Bugün",
   "listViewYesterday": "Dün",
-
   "settingsTitle": "Ayarlar",
   "settingsAppearanceSection": "Görünüm",
   "settingsTheme": "Tema",
@@ -92,16 +84,13 @@
   "settingsAboutSection": "Hakkında",
   "settingsAbout": "Hakkında",
   "settingsVersion": "Versiyon",
-
   "themeDarkGalaxy": "Koyu Galaxy",
   "themeGradientNight": "Gradient Gece",
   "themeWhiteMinimal": "Beyaz Minimal",
   "themePaper": "Kağıt",
-
   "dateFormatRelative": "Göreceli",
   "dateFormatExact": "Kesin",
   "dateFormatMonthOnly": "Ay Bazlı",
-
   "authSignInTitle": "Hoş geldin.",
   "authCreateAccountTitle": "Hesap oluştur.",
   "authSignInWithGoogle": "Google ile devam et",
@@ -112,12 +101,112 @@
   "authCreateAccount": "Hesap oluştur",
   "authNoAccount": "Hesabın yok mu? Kayıt ol",
   "authHaveAccount": "Hesabın var mı? Giriş yap",
-
   "cancel": "İptal",
   "confirm": "Onayla",
   "delete": "Sil",
   "share": "Paylaş",
   "changeColor": "Rengi Değiştir",
   "noAccountLabel": "Giriş yapılmadı",
-  "appVersion": "Mırıldan v1.0"
+  "appVersion": "Mırıldan v1.0",
+  "errorPageNotFound": "Sayfa bulunamadı.",
+  "notifChannelName": "Günlük hatırlatma",
+  "notifChannelDescription": "Mırıldan'ın nazik günlük hatırlatmaları",
+  "notifReminderBody": "Bugün bir şey hissettiysen, bırakmak için buradayız. 🌙",
+  "authErrorGoogleAborted": "Google girişi iptal edildi.",
+  "authErrorGoogleFailed": "Google kimlik doğrulaması başarısız oldu.",
+  "authErrorUserNotFound": "Bu e-posta ile kayıtlı hesap bulunamadı.",
+  "authErrorWrongPassword": "Hatalı şifre. Tekrar dener misin?",
+  "authErrorEmailInUse": "Bu e-posta adresi zaten kullanımda.",
+  "authErrorInvalidEmail": "Geçerli bir e-posta adresi gir.",
+  "authErrorWeakPassword": "Şifre çok zayıf. En az 6 karakter kullan.",
+  "authErrorNetwork": "İnternet bağlantısı yok. Tekrar dener misin?",
+  "authErrorGeneric": "Bir sorun oluştu, tekrar dener misin?",
+  "recordMixedHint": "Sesine birkaç kelime eklemek ister misin?",
+  "periodToday": "Bugün",
+  "periodWeek": "Bu hafta",
+  "periodMonth": "Bu ay",
+  "filterTitle": "Filtrele",
+  "filterClear": "Filtreyi temizle",
+  "shuffleEmpty": "Karıştırılacak ses kaydı yok.",
+  "detailPlay": "Dinle",
+  "detailPause": "Duraklat",
+  "detailPlayCount": "{count, plural, =0{Henüz dinlenmedi} other{{count} kez dinlendi}}",
+  "@detailPlayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dateJustNow": "Az önce",
+  "dateMinutesAgo": "{count} dk önce",
+  "@dateMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dateHoursAgo": "{count} saat önce",
+  "@dateHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dateDaysAgo": "{count} gün önce",
+  "@dateDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsStatsSection": "İstatistik",
+  "settingsStatsTotal": "{count, plural, =0{Henüz bir an yakalamadın} other{{count} an yakaladın}}",
+  "@settingsStatsTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsExportSubtitle": "Kayıtların JSON dosyası olarak (ses dosyaları hariç)",
+  "settingsExportEmpty": "Dışa aktarılacak kayıt yok.",
+  "settingsDeleteAllDone": "Tüm veriler silindi.",
+  "settingsBadgesSection": "Rozetler",
+  "badgesNoneYet": "Rozetler gizli; kayıt yaptıkça kendiliğinden ortaya çıkar.",
+  "badgesHiddenCount": "{count, plural, =0{Tüm rozetleri keşfettin.} other{{count} rozet daha gizli.}}",
+  "@badgesHiddenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeEarned": "Yeni bir rozet keşfettin: {name}",
+  "@badgeEarned": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeFirstWhisperTitle": "İlk Fısıltı",
+  "badgeFirstWhisperDesc": "İlk anını yakaladın.",
+  "badgeTenMomentsTitle": "On An",
+  "badgeTenMomentsDesc": "On anı yakaladın.",
+  "badgeFiftyMomentsTitle": "Elli An",
+  "badgeFiftyMomentsDesc": "Elli anı yakaladın.",
+  "badgeRainbowTitle": "Gökkuşağı",
+  "badgeRainbowDesc": "Sekiz rengin hepsini kullandın.",
+  "badgeNightOwlTitle": "Gece Kuşu",
+  "badgeNightOwlDesc": "Gece yarısından sonra bir an bıraktın.",
+  "badgeEarlyBirdTitle": "Erkenci",
+  "badgeEarlyBirdDesc": "Güne bir anla başladın.",
+  "badgeWelcomeBackTitle": "Tekrar Merhaba",
+  "badgeWelcomeBackDesc": "Bir aradan sonra yeniden buradasın.",
+  "badgeBothWaysTitle": "Hem Ses Hem Söz",
+  "badgeBothWaysDesc": "Sesini ve sözünü bir arada bıraktın."
 }

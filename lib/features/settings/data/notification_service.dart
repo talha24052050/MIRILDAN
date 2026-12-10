@@ -51,7 +51,14 @@ class NotificationService {
   }
 
   // Her gün belirli saatte tekrarlayan hatırlatma
-  Future<void> scheduleDailyReminder(TimeOfDay time) async {
+  // Metinler çağıran tarafından seçili dilde verilir.
+  Future<void> scheduleDailyReminder(
+    TimeOfDay time, {
+    required String title,
+    required String body,
+    required String channelName,
+    required String channelDescription,
+  }) async {
     await cancelAll();
     final now = tz.TZDateTime.now(tz.local);
     var scheduled = tz.TZDateTime(
@@ -66,10 +73,10 @@ class NotificationService {
       scheduled = scheduled.add(const Duration(days: 1));
     }
 
-    const androidDetails = AndroidNotificationDetails(
+    final androidDetails = AndroidNotificationDetails(
       'mirildan_reminder',
-      'Günlük Hatırlatma',
-      channelDescription: 'Mırıldan günlük hatırlatma bildirimleri',
+      channelName,
+      channelDescription: channelDescription,
       importance: Importance.defaultImportance,
       priority: Priority.defaultPriority,
     );
@@ -77,10 +84,10 @@ class NotificationService {
 
     await _plugin.zonedSchedule(
       id: 0,
-      title: 'Mırıldan',
-      body: 'Bugün bir şeyler hissediyor musun? 🌙',
+      title: title,
+      body: body,
       scheduledDate: scheduled,
-      notificationDetails: const NotificationDetails(
+      notificationDetails: NotificationDetails(
         android: androidDetails,
         iOS: iosDetails,
       ),

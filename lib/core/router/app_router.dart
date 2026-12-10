@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../localization/l10n_extensions.dart';
+
 import '../../data/repositories/preferences_repository.dart';
 import '../../features/auth/presentation/auth_screen.dart';
 import '../../features/galaxy/presentation/galaxy_screen.dart';
@@ -116,14 +118,6 @@ final appRouter = GoRouter(
       ],
     ),
     GoRoute(
-      path: AppRoutes.entryDetail,
-      name: 'entryDetail',
-      builder: (context, state) {
-        final id = state.pathParameters['id']!;
-        return _PlaceholderScreen(title: 'Kayıt Detay: $id');
-      },
-    ),
-    GoRoute(
       path: AppRoutes.listView,
       name: 'listView',
       // Liste sağdan kayarak gelir
@@ -163,29 +157,5 @@ final appRouter = GoRouter(
     ),
   ],
   errorBuilder: (context, state) =>
-      Scaffold(body: Center(child: Text('Sayfa bulunamadı: ${state.uri}'))),
+      Scaffold(body: Center(child: Text(context.l10n.errorPageNotFound))),
 );
-
-class _PlaceholderScreen extends StatelessWidget {
-  const _PlaceholderScreen({required this.title});
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: Center(
-        child: Text('$title ekranı — Aşama ${_phaseFor(title)}\'de gelecek'),
-      ),
-    );
-  }
-
-  String _phaseFor(String title) {
-    if (title.contains('Onboarding')) return '9';
-    if (title.contains('Galaxy')) return '8';
-    if (title.contains('Kayıt')) return '5-6';
-    if (title.contains('Liste')) return '7';
-    if (title.contains('Ayarlar')) return '10';
-    return '?';
-  }
-}

@@ -178,6 +178,16 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
               textAlign: TextAlign.center,
             ),
           ),
+        // Kayıt başarısız olursa kullanıcıya nazikçe söyle (ayrıntı loglarda)
+        if (state is RecordingError)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: Text(
+              context.l10n.recordSaveError,
+              style: AppTextStyles.bodySmall.copyWith(color: AppColors.error),
+              textAlign: TextAlign.center,
+            ),
+          ),
         Text(
           isRecording ? context.l10n.recordRelease : context.l10n.recordHold,
           style: AppTextStyles.bodyMedium.copyWith(

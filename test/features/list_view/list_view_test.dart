@@ -7,7 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:mirildan/core/constants/app_strings.dart';
 import 'package:mirildan/core/localization/l10n/app_localizations.dart';
+import 'package:mirildan/core/providers/entries_providers.dart';
 import 'package:mirildan/data/models/entry.dart';
+import 'package:mirildan/data/models/entry_filter.dart';
 import 'package:mirildan/features/list_view/data/audio_player_service.dart';
 import 'package:mirildan/features/list_view/presentation/list_view_screen.dart';
 import 'package:mirildan/features/list_view/presentation/widgets/entry_list_tile.dart';
@@ -262,6 +264,118 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Bugün çok mutluydum'), findsOneWidget);
+    });
+  });
+
+  group('Yeni liste özellikleri', () {
+    testWidgets('silinmekte olan kayıt listeden hemen gizlenir', (
+      tester,
+    ) async {
+      final container = ProviderContainer(
+        overrides: [
+          filteredEntriesProvider.overrideWith(
+            (_) async => [_textEntry(id: 1), _audioEntry(id: 2)],
+          ),
+          audioPlayerServiceProvider.overrideWithValue(
+            _FakeAudioPlayerService(),
+          ),
+          playerProvider.overrideWith(() => _FakePlayerNotifier()),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: _l10nApp(home: const ListViewScreen()),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(EntryListTile), findsNWidgets(2));
+
+      container.read(hiddenEntryIdsProvider.notifier).hide(1);
+      await tester.pump();
+      expect(find.byType(EntryListTile), findsOneWidget);
+      expect(find.text('Bugün çok mutluydum'), findsNothing);
+    });
+
+    testWidgets('ses kaydı yokken karıştır nazik mesaj gösterir', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            filteredEntriesProvider.overrideWith((_) async => [_textEntry()]),
+            audioPlayerServiceProvider.overrideWithValue(
+              _FakeAudioPlayerService(),
+            ),
+          ],
+          child: _l10nApp(home: const ListViewScreen()),
+        ),
+      );
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.shuffle_rounded));
+      await tester.pump();
+      expect(find.text('Karıştırılacak ses kaydı yok.'), findsOneWidget);
+    });
+
+    testWidgets('"Bugün" seçilince zaman filtresi uygulanır', (tester) async {
+      final container = ProviderContainer(
+        overrides: [
+          audioPlayerServiceProvider.overrideWithValue(
+            _FakeAudioPlayerService(),
+          ),
+          playerProvider.overrideWith(() => _FakePlayerNotifier()),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: _l10nApp(home: const Scaffold(body: FilterBar())),
+        ),
+      );
+      await tester.tap(find.text('Bugün'));
+      await tester.pump();
+      expect(container.read(entryListFilterProvider).period, EntryPeriod.today);
+
+      await tester.tap(find.text('Bugün'));
+      await tester.pump();
+      expect(container.read(entryListFilterProvider).period, EntryPeriod.all);
+    });
+  });
+
+  group('PlayerNotifier.shuffle', () {
+    test('ses kayıtlarından birini çalmaya başlar', () async {
+      final container = ProviderContainer(
+        overrides: [
+          audioPlayerServiceProvider.overrideWithValue(
+            _FakeAudioPlayerService(),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      final started = await container.read(playerProvider.notifier).shuffle([
+        _textEntry(id: 1),
+        _audioEntry(id: 2),
+      ]);
+      expect(started, isTrue);
+      expect(container.read(playerProvider), 2);
+    });
+
+    test('ses kaydı yoksa çalmaz', () async {
+      final container = ProviderContainer(
+        overrides: [
+          audioPlayerServiceProvider.overrideWithValue(
+            _FakeAudioPlayerService(),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      expect(
+        await container.read(playerProvider.notifier).shuffle([_textEntry()]),
+        isFalse,
+      );
+      expect(container.read(playerProvider), isNull);
     });
   });
 }

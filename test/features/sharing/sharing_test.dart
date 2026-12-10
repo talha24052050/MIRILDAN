@@ -48,7 +48,7 @@ void main() {
   group('ShareCardWidget', () {
     testWidgets('metin kaydı için içeriği gösterir', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        _l10nApp(
           home: Scaffold(body: ShareCardWidget(entry: _textEntry())),
         ),
       );
@@ -59,7 +59,7 @@ void main() {
 
     testWidgets('ses kaydı için süreyi gösterir', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        _l10nApp(
           home: Scaffold(body: ShareCardWidget(entry: _audioEntry())),
         ),
       );
@@ -70,7 +70,7 @@ void main() {
 
     testWidgets('uygulama adını gösterir', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        _l10nApp(
           home: Scaffold(body: ShareCardWidget(entry: _textEntry())),
         ),
       );
@@ -81,7 +81,7 @@ void main() {
 
     testWidgets('duygu rengini gösterir', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        _l10nApp(
           home: Scaffold(body: ShareCardWidget(entry: _textEntry())),
         ),
       );
@@ -93,7 +93,7 @@ void main() {
 
     testWidgets('mixed kayıt için hem ses hem metin gösterir', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        _l10nApp(
           home: Scaffold(body: ShareCardWidget(entry: _mixedEntry())),
         ),
       );

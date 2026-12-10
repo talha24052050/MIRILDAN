@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/constants/app_text_styles.dart';
+import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/router/app_router.dart';
 import '../../../data/repositories/preferences_repository.dart';
@@ -80,7 +81,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     final authState = ref.watch(authProvider);
     final isLoading = authState is AuthActionLoading;
     final errorMessage = authState is AuthActionError
-        ? authState.message
+        ? _errorText(l10n, authState.kind)
         : null;
 
     return Scaffold(
@@ -282,3 +283,15 @@ class _SocialButton extends StatelessWidget {
     );
   }
 }
+
+String _errorText(AppLocalizations l10n, AuthErrorKind kind) => switch (kind) {
+  AuthErrorKind.googleAborted => l10n.authErrorGoogleAborted,
+  AuthErrorKind.googleFailed => l10n.authErrorGoogleFailed,
+  AuthErrorKind.userNotFound => l10n.authErrorUserNotFound,
+  AuthErrorKind.wrongPassword => l10n.authErrorWrongPassword,
+  AuthErrorKind.emailInUse => l10n.authErrorEmailInUse,
+  AuthErrorKind.invalidEmail => l10n.authErrorInvalidEmail,
+  AuthErrorKind.weakPassword => l10n.authErrorWeakPassword,
+  AuthErrorKind.network => l10n.authErrorNetwork,
+  AuthErrorKind.generic => l10n.authErrorGeneric,
+};

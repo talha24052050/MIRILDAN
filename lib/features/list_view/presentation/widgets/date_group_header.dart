@@ -37,8 +37,9 @@ class DateGroupHeader extends StatelessWidget {
     final yesterday = today.subtract(const Duration(days: 1));
     final d = DateTime(date.year, date.month, date.day);
 
-    if (d == today) return l10n.listViewToday.toUpperCase();
-    if (d == yesterday) return l10n.listViewYesterday.toUpperCase();
-    return DateFormat('d MMMM yyyy', 'tr_TR').format(date).toUpperCase();
+    final tag = context.localeTag;
+    if (d == today) return localeUpperCase(l10n.listViewToday, tag);
+    if (d == yesterday) return localeUpperCase(l10n.listViewYesterday, tag);
+    return localeUpperCase(DateFormat('d MMMM yyyy', tag).format(date), tag);
   }
 }

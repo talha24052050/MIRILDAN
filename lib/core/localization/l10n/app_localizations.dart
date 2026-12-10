@@ -745,6 +745,318 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Mırıldan v1.0'**
   String get appVersion;
+
+  /// No description provided for @errorPageNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfa bulunamadı.'**
+  String get errorPageNotFound;
+
+  /// No description provided for @notifChannelName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük hatırlatma'**
+  String get notifChannelName;
+
+  /// No description provided for @notifChannelDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mırıldan\'ın nazik günlük hatırlatmaları'**
+  String get notifChannelDescription;
+
+  /// No description provided for @notifReminderBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün bir şey hissettiysen, bırakmak için buradayız. 🌙'**
+  String get notifReminderBody;
+
+  /// No description provided for @authErrorGoogleAborted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google girişi iptal edildi.'**
+  String get authErrorGoogleAborted;
+
+  /// No description provided for @authErrorGoogleFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google kimlik doğrulaması başarısız oldu.'**
+  String get authErrorGoogleFailed;
+
+  /// No description provided for @authErrorUserNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu e-posta ile kayıtlı hesap bulunamadı.'**
+  String get authErrorUserNotFound;
+
+  /// No description provided for @authErrorWrongPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatalı şifre. Tekrar dener misin?'**
+  String get authErrorWrongPassword;
+
+  /// No description provided for @authErrorEmailInUse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu e-posta adresi zaten kullanımda.'**
+  String get authErrorEmailInUse;
+
+  /// No description provided for @authErrorInvalidEmail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir e-posta adresi gir.'**
+  String get authErrorInvalidEmail;
+
+  /// No description provided for @authErrorWeakPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifre çok zayıf. En az 6 karakter kullan.'**
+  String get authErrorWeakPassword;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet bağlantısı yok. Tekrar dener misin?'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authErrorGeneric.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir sorun oluştu, tekrar dener misin?'**
+  String get authErrorGeneric;
+
+  /// No description provided for @recordMixedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesine birkaç kelime eklemek ister misin?'**
+  String get recordMixedHint;
+
+  /// No description provided for @periodToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get periodToday;
+
+  /// No description provided for @periodWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta'**
+  String get periodWeek;
+
+  /// No description provided for @periodMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay'**
+  String get periodMonth;
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filtrele'**
+  String get filterTitle;
+
+  /// No description provided for @filterClear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filtreyi temizle'**
+  String get filterClear;
+
+  /// No description provided for @shuffleEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karıştırılacak ses kaydı yok.'**
+  String get shuffleEmpty;
+
+  /// No description provided for @detailPlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dinle'**
+  String get detailPlay;
+
+  /// No description provided for @detailPause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get detailPause;
+
+  /// No description provided for @detailPlayCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Henüz dinlenmedi} other{{count} kez dinlendi}}'**
+  String detailPlayCount(int count);
+
+  /// No description provided for @dateJustNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Az önce'**
+  String get dateJustNow;
+
+  /// No description provided for @dateMinutesAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} dk önce'**
+  String dateMinutesAgo(int count);
+
+  /// No description provided for @dateHoursAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} saat önce'**
+  String dateHoursAgo(int count);
+
+  /// No description provided for @dateDaysAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} gün önce'**
+  String dateDaysAgo(int count);
+
+  /// No description provided for @settingsStatsSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstatistik'**
+  String get settingsStatsSection;
+
+  /// No description provided for @settingsStatsTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Henüz bir an yakalamadın} other{{count} an yakaladın}}'**
+  String settingsStatsTotal(int count);
+
+  /// No description provided for @settingsExportSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtların JSON dosyası olarak (ses dosyaları hariç)'**
+  String get settingsExportSubtitle;
+
+  /// No description provided for @settingsExportEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dışa aktarılacak kayıt yok.'**
+  String get settingsExportEmpty;
+
+  /// No description provided for @settingsDeleteAllDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm veriler silindi.'**
+  String get settingsDeleteAllDone;
+
+  /// No description provided for @settingsBadgesSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozetler'**
+  String get settingsBadgesSection;
+
+  /// No description provided for @badgesNoneYet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozetler gizli; kayıt yaptıkça kendiliğinden ortaya çıkar.'**
+  String get badgesNoneYet;
+
+  /// No description provided for @badgesHiddenCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Tüm rozetleri keşfettin.} other{{count} rozet daha gizli.}}'**
+  String badgesHiddenCount(int count);
+
+  /// No description provided for @badgeEarned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni bir rozet keşfettin: {name}'**
+  String badgeEarned(String name);
+
+  /// No description provided for @badgeFirstWhisperTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk Fısıltı'**
+  String get badgeFirstWhisperTitle;
+
+  /// No description provided for @badgeFirstWhisperDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk anını yakaladın.'**
+  String get badgeFirstWhisperDesc;
+
+  /// No description provided for @badgeTenMomentsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'On An'**
+  String get badgeTenMomentsTitle;
+
+  /// No description provided for @badgeTenMomentsDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'On anı yakaladın.'**
+  String get badgeTenMomentsDesc;
+
+  /// No description provided for @badgeFiftyMomentsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elli An'**
+  String get badgeFiftyMomentsTitle;
+
+  /// No description provided for @badgeFiftyMomentsDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elli anı yakaladın.'**
+  String get badgeFiftyMomentsDesc;
+
+  /// No description provided for @badgeRainbowTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gökkuşağı'**
+  String get badgeRainbowTitle;
+
+  /// No description provided for @badgeRainbowDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sekiz rengin hepsini kullandın.'**
+  String get badgeRainbowDesc;
+
+  /// No description provided for @badgeNightOwlTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece Kuşu'**
+  String get badgeNightOwlTitle;
+
+  /// No description provided for @badgeNightOwlDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece yarısından sonra bir an bıraktın.'**
+  String get badgeNightOwlDesc;
+
+  /// No description provided for @badgeEarlyBirdTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erkenci'**
+  String get badgeEarlyBirdTitle;
+
+  /// No description provided for @badgeEarlyBirdDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güne bir anla başladın.'**
+  String get badgeEarlyBirdDesc;
+
+  /// No description provided for @badgeWelcomeBackTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar Merhaba'**
+  String get badgeWelcomeBackTitle;
+
+  /// No description provided for @badgeWelcomeBackDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir aradan sonra yeniden buradasın.'**
+  String get badgeWelcomeBackDesc;
+
+  /// No description provided for @badgeBothWaysTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hem Ses Hem Söz'**
+  String get badgeBothWaysTitle;
+
+  /// No description provided for @badgeBothWaysDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesini ve sözünü bir arada bıraktın.'**
+  String get badgeBothWaysDesc;
 }
 
 class _AppLocalizationsDelegate

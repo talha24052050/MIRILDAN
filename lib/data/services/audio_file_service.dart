@@ -31,6 +31,12 @@ class AudioFileService {
     }
   }
 
+  /// Tüm ses kayıtlarını siler ("Tüm verileri sil" için).
+  static Future<void> deleteAll() async {
+    final dir = await _audioDir();
+    if (await dir.exists()) await dir.delete(recursive: true);
+  }
+
   static Future<Directory> _audioDir() async {
     final base = await getApplicationDocumentsDirectory();
     final dir = Directory(join(base.path, 'audio'));

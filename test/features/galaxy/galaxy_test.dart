@@ -171,4 +171,58 @@ void main() {
       expect(find.text(AppStrings.listViewDeleteTitle), findsOneWidget);
     });
   });
+
+  group('EntryDetailSheet yeni özellikler', () {
+    testWidgets('renk değiştir seçenekleri açar', (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: _l10nApp(
+            home: Scaffold(body: EntryDetailSheet(entry: _textEntry())),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(Wrap), findsNothing);
+
+      await tester.tap(find.text('Rengi Değiştir'));
+      await tester.pump();
+      // Sekiz renk seçilebilir daireler olarak görünür
+      expect(find.byType(Wrap), findsOneWidget);
+    });
+
+    testWidgets('ses kaydında dinle butonu ve dinlenme sayısı görünür', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: _l10nApp(
+            home: Scaffold(body: EntryDetailSheet(entry: _audioEntry())),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
+      expect(find.text('Henüz dinlenmedi'), findsOneWidget);
+    });
+  });
+
+  group('GalaxyScreen filtre', () {
+    testWidgets('filtre butonu filtre sayfasını açar', (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            galaxyEntriesProvider.overrideWith((_) async => [_textEntry()]),
+          ],
+          child: _l10nApp(home: const GalaxyScreen()),
+        ),
+      );
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.tune_rounded));
+      // Galaksi nabız animasyonu sürekli döndüğü için sabit süre beklenir
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Filtrele'), findsOneWidget);
+      expect(find.text('Bu hafta'), findsOneWidget);
+    });
+  });
 }

@@ -6,6 +6,7 @@ import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/constants/emotion_colors.dart';
 import '../../../../core/localization/l10n_extensions.dart';
+import '../../../../core/providers/entries_providers.dart';
 import '../../../../core/utils/duration_formatter.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
 import '../../../../data/models/entry.dart';
@@ -31,6 +32,10 @@ class EntryListTile extends ConsumerWidget {
       background: _DismissBackground(),
       confirmDismiss: (_) => _confirmDelete(context),
       onDismissed: (_) async {
+        // Önce senkron gizle: Dismissible kaydırıldığı karede ağaçtan çıkmalı.
+        final hidden = ref.read(hiddenEntryIdsProvider.notifier);
+        final revision = ref.read(entriesRevisionProvider.notifier);
+        hidden.hide(entry.id);
         if (isCurrentEntry) {
           await ref.read(playerProvider.notifier).stop();
         }
@@ -38,7 +43,7 @@ class EntryListTile extends ConsumerWidget {
           await AudioFileService.delete(entry.audioPath!);
         }
         await EntryRepository().delete(entry.id);
-        ref.invalidate(filteredEntriesProvider);
+        revision.bump();
       },
       child: InkWell(
         onTap: _hasAudio

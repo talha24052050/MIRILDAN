@@ -341,4 +341,200 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appVersion => 'Mırıldan v1.0';
+
+  @override
+  String get errorPageNotFound => 'Page not found.';
+
+  @override
+  String get notifChannelName => 'Daily reminder';
+
+  @override
+  String get notifChannelDescription => 'Gentle daily reminders from Mırıldan';
+
+  @override
+  String get notifReminderBody =>
+      'If you felt something today, we\'re here when you want to leave it. 🌙';
+
+  @override
+  String get authErrorGoogleAborted => 'Google sign-in was cancelled.';
+
+  @override
+  String get authErrorGoogleFailed => 'Google authentication failed.';
+
+  @override
+  String get authErrorUserNotFound => 'No account found with this email.';
+
+  @override
+  String get authErrorWrongPassword => 'Wrong password. Want to try again?';
+
+  @override
+  String get authErrorEmailInUse => 'This email is already in use.';
+
+  @override
+  String get authErrorInvalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get authErrorWeakPassword =>
+      'Password is too weak. Use at least 6 characters.';
+
+  @override
+  String get authErrorNetwork => 'No internet connection. Want to try again?';
+
+  @override
+  String get authErrorGeneric => 'Something went wrong, want to try again?';
+
+  @override
+  String get recordMixedHint => 'Want to add a few words to your voice?';
+
+  @override
+  String get periodToday => 'Today';
+
+  @override
+  String get periodWeek => 'This week';
+
+  @override
+  String get periodMonth => 'This month';
+
+  @override
+  String get filterTitle => 'Filter';
+
+  @override
+  String get filterClear => 'Clear filter';
+
+  @override
+  String get shuffleEmpty => 'No voice recordings to shuffle.';
+
+  @override
+  String get detailPlay => 'Listen';
+
+  @override
+  String get detailPause => 'Pause';
+
+  @override
+  String detailPlayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Listened $count times',
+      one: 'Listened once',
+      zero: 'Not listened yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dateJustNow => 'Just now';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count h ago';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count days ago';
+  }
+
+  @override
+  String get settingsStatsSection => 'Stats';
+
+  @override
+  String settingsStatsTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You captured $count moments',
+      one: 'You captured 1 moment',
+      zero: 'No moments captured yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsExportSubtitle =>
+      'Your entries as a JSON file (audio files not included)';
+
+  @override
+  String get settingsExportEmpty => 'No entries to export.';
+
+  @override
+  String get settingsDeleteAllDone => 'All data deleted.';
+
+  @override
+  String get settingsBadgesSection => 'Badges';
+
+  @override
+  String get badgesNoneYet =>
+      'Badges are hidden; they show up on their own as you capture moments.';
+
+  @override
+  String badgesHiddenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more badges are hidden.',
+      one: '1 more badge is hidden.',
+      zero: 'You discovered every badge.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeEarned(String name) {
+    return 'You discovered a new badge: $name';
+  }
+
+  @override
+  String get badgeFirstWhisperTitle => 'First Whisper';
+
+  @override
+  String get badgeFirstWhisperDesc => 'You captured your first moment.';
+
+  @override
+  String get badgeTenMomentsTitle => 'Ten Moments';
+
+  @override
+  String get badgeTenMomentsDesc => 'You captured ten moments.';
+
+  @override
+  String get badgeFiftyMomentsTitle => 'Fifty Moments';
+
+  @override
+  String get badgeFiftyMomentsDesc => 'You captured fifty moments.';
+
+  @override
+  String get badgeRainbowTitle => 'Rainbow';
+
+  @override
+  String get badgeRainbowDesc => 'You used all eight colors.';
+
+  @override
+  String get badgeNightOwlTitle => 'Night Owl';
+
+  @override
+  String get badgeNightOwlDesc => 'You left a moment after midnight.';
+
+  @override
+  String get badgeEarlyBirdTitle => 'Early Bird';
+
+  @override
+  String get badgeEarlyBirdDesc => 'You started the day with a moment.';
+
+  @override
+  String get badgeWelcomeBackTitle => 'Hello Again';
+
+  @override
+  String get badgeWelcomeBackDesc => 'You\'re back after a while.';
+
+  @override
+  String get badgeBothWaysTitle => 'Voice and Words';
+
+  @override
+  String get badgeBothWaysDesc =>
+      'You left your voice and your words together.';
 }

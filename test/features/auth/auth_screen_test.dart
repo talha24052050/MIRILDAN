@@ -90,6 +90,5 @@ void main() {
 
 class _ErrorAuthNotifier extends AuthNotifier {
   @override
-  AuthActionState build() =>
-      AuthActionError('Bir sorun oluştu, tekrar dener misin?');
+  AuthActionState build() => AuthActionError(AuthErrorKind.generic);
 }

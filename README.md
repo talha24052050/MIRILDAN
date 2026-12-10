@@ -27,9 +27,9 @@ Piyasadaki mood tracker uygulamalarının çoğu kullanıcıyı sürekli takip e
 
 ## 🛠️ Teknoloji Stack
 
-- **Framework:** Flutter 3.24+
-- **State:** Riverpod 2.x
-- **Database:** Isar 3.x (yerel)
+- **Framework:** Flutter 3.41 (Dart 3.11)
+- **State:** Riverpod 3.x (riverpod_generator)
+- **Database:** sqflite (yerel)
 - **Navigation:** go_router
 - **Auth:** Firebase (Google + Apple + Email — isteğe bağlı)
 - **Mimari:** Feature-first + Clean Architecture
@@ -62,9 +62,23 @@ Piyasadaki mood tracker uygulamalarının çoğu kullanıcıyı sürekli takip e
 - [x] **8.** Galaxy Görünümü
 - [x] **9.** Onboarding ve Hesap Sistemi
 - [x] **10.** Bildirimler, Ayarlar, Tema
-- [~] **11.** Streak/Rozet Sistemi *(kasıtlı atlandı — felsefe gereği)*
+- [x] **11.** Gizli rozetler *(streak yok; baskı kurmayan, kendiliğinden ortaya çıkan 8 rozet)*
 - [x] **12.** Paylaşım Özelliği
 - [x] **13.** Çok Dilli Destek + Tablet Optimizasyonu + Son Cilalama
+- [x] **14.** Stabilizasyon: hata düzeltmeleri ve PRD'deki eksik MVP özellikleri
+
+### Yerelde çalıştırma
+
+Üretilen dosyalar (`*.g.dart`, `*.freezed.dart`) repoda tutulmaz; klonladıktan sonra:
+
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter gen-l10n
+flutter analyze && flutter test
+```
+
+Firebase (isteğe bağlı hesap) için `flutterfire configure` ile config dosyaları eklenmelidir; eklenmezse uygulama misafir modda çalışır.
 
 ---
 

@@ -5,6 +5,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/constants/emotion_colors.dart';
+import '../../../../core/localization/l10n_extensions.dart';
 import '../../../../core/utils/duration_formatter.dart';
 import '../../../../data/models/entry.dart';
 
@@ -20,7 +21,10 @@ class ShareCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final emotionColor = EmotionColor.values.byName(entry.color.name);
     final base = emotionColor.color;
-    final dateStr = DateFormat('d MMMM yyyy', 'tr_TR').format(entry.createdAt);
+    final dateStr = DateFormat(
+      'd MMMM yyyy',
+      context.localeTag,
+    ).format(entry.createdAt);
 
     return SizedBox(
       width: cardWidth,
@@ -55,7 +59,7 @@ class ShareCardWidget extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacing.xs),
                   Text(
-                    emotionColor.labelTr,
+                    emotionColor.label(context.l10n),
                     style: AppTextStyles.labelSmall.copyWith(color: base),
                   ),
                 ],

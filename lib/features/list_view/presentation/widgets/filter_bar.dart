@@ -7,6 +7,7 @@ import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/constants/emotion_colors.dart';
 import '../../../../core/localization/l10n_extensions.dart';
 import '../../../../data/models/entry.dart';
+import '../../../../data/models/entry_filter.dart';
 import '../../providers/list_view_providers.dart';
 import '../../../../core/theme/app_palette.dart';
 
@@ -27,10 +28,24 @@ class FilterBar extends ConsumerWidget {
         children: [
           _FilterChip(
             label: l10n.listViewFilterAll,
-            isSelected: filter.color == null && filter.type == null,
+            isSelected: !filter.isActive,
             onTap: notifier.clear,
           ),
           const SizedBox(width: AppSpacing.sm),
+          for (final (period, label) in [
+            (EntryPeriod.today, l10n.periodToday),
+            (EntryPeriod.week, l10n.periodWeek),
+            (EntryPeriod.month, l10n.periodMonth),
+          ]) ...[
+            _FilterChip(
+              label: label,
+              isSelected: filter.period == period,
+              onTap: () => notifier.setPeriod(
+                filter.period == period ? EntryPeriod.all : period,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+          ],
           ...EmotionColor.values.map(
             (e) => Padding(
               padding: const EdgeInsets.only(right: AppSpacing.sm),

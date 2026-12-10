@@ -9,7 +9,11 @@ import 'package:mirildan/core/providers/theme_provider.dart';
 import 'package:mirildan/core/theme/app_theme.dart';
 import 'package:mirildan/features/auth/providers/auth_providers.dart';
 import 'package:mirildan/features/settings/presentation/settings_screen.dart';
+import 'package:mirildan/core/providers/preferences_providers.dart';
+import 'package:mirildan/data/models/entry.dart';
+import 'package:mirildan/data/services/badge_service.dart';
 import 'package:mirildan/features/settings/providers/notification_provider.dart';
+import 'package:mirildan/features/settings/providers/settings_data_providers.dart';
 
 // Bildirim provider fake — hiçbir zaman gerçek zamanlamaya dokunmaz
 class _FakeNotificationNotifier extends NotificationNotifier {
@@ -22,6 +26,11 @@ Widget _wrap(Widget child) => ProviderScope(
   overrides: [
     notificationProvider.overrideWith(_FakeNotificationNotifier.new),
     authStateProvider.overrideWith((ref) => Stream<User?>.value(null)),
+    entryStatsProvider.overrideWith(
+      (ref) async =>
+          (total: 3, byColor: {EntryColor.blue: 2, EntryColor.yellow: 1}),
+    ),
+    earnedBadgesProvider.overrideWith((ref) async => [BadgeId.firstWhisper]),
   ],
   child: MaterialApp(
     locale: const Locale('tr'),
@@ -70,6 +79,25 @@ void main() {
       expect(find.text(AppStrings.settingsGuest), findsOneWidget);
     });
 
+    testWidgets('istatistik ve kazanılan rozet görünür', (tester) async {
+      await tester.pumpWidget(_wrap(const SettingsScreen()));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('İlk Fısıltı'), 200);
+      expect(find.text('3 an yakaladın'), findsOneWidget);
+      expect(find.text('İlk Fısıltı'), findsOneWidget);
+      expect(find.text('7 rozet daha gizli.'), findsOneWidget);
+    });
+
+    testWidgets('tarih gösterimi ve dışa aktarma seçenekleri var', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_wrap(const SettingsScreen()));
+      await tester.pumpAndSettle();
+      expect(find.text('Tarih Gösterimi'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Verileri Dışa Aktar'), 200);
+      expect(find.text('Verileri Dışa Aktar'), findsOneWidget);
+    });
+
     testWidgets('tema seçici bottom sheet açılır', (tester) async {
       await tester.pumpWidget(_wrap(const SettingsScreen()));
       await tester.pump();
@@ -91,10 +119,20 @@ void main() {
   });
 
   group('LocaleNotifier', () {
-    test('varsayılan dil Türkçe', () {
-      final container = ProviderContainer();
+    test('cihaz dili Türkçe ise varsayılan Türkçe', () {
+      final container = ProviderContainer(
+        overrides: [deviceLocaleProvider.overrideWithValue(const Locale('tr'))],
+      );
       addTearDown(container.dispose);
       expect(container.read(localeProvider).languageCode, 'tr');
+    });
+
+    test('cihaz dili başka bir dilse İngilizce seçilir', () {
+      final container = ProviderContainer(
+        overrides: [deviceLocaleProvider.overrideWithValue(const Locale('de'))],
+      );
+      addTearDown(container.dispose);
+      expect(container.read(localeProvider).languageCode, 'en');
     });
 
     test('dil değiştirme çalışır', () {
