@@ -11,6 +11,7 @@ import '../../../data/models/entry.dart';
 import '../providers/galaxy_providers.dart';
 import 'galaxy_painter.dart';
 import 'widgets/entry_detail_sheet.dart';
+import '../../../core/theme/app_palette.dart';
 
 class GalaxyScreen extends ConsumerStatefulWidget {
   const GalaxyScreen({super.key});
@@ -60,7 +61,7 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
     super.dispose();
   }
 
-  void _onTapDown(TapDownDetails details, List<Entry> entries) {
+  void _onTapUp(TapUpDetails details, List<Entry> entries) {
     if (_lastPainter == null) return;
 
     // Dokunulan noktayı InteractiveViewer'ın dönüşüm matrisine göre hesapla
@@ -76,10 +77,13 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
           context,
           dot.entry,
           onDeleted: () {
+            if (!mounted) return;
             setState(() => _highlightedId = null);
             ref.invalidate(galaxyEntriesProvider);
           },
-        ).then((_) => setState(() => _highlightedId = null));
+        ).then((_) {
+          if (mounted) setState(() => _highlightedId = null);
+        });
         return;
       }
     }
@@ -91,23 +95,20 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
     final entriesAsync = ref.watch(galaxyEntriesProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: context.palette.background,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
           IconButton(
-            icon: const Icon(
-              Icons.list_rounded,
-              color: AppColors.darkOnSurface,
-            ),
+            icon: Icon(Icons.list_rounded, color: context.palette.onSurface),
             onPressed: () => context.push(AppRoutes.listView),
           ),
           IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.settings_outlined,
-              color: AppColors.darkOnSurface,
+              color: context.palette.onSurface,
             ),
             onPressed: () => context.push(AppRoutes.settings),
           ),
@@ -122,7 +123,7 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
           child: Text(
             context.l10n.recordSaveError,
             style: AppTextStyles.bodyMedium.copyWith(
-              color: AppColors.darkOnSurfaceVariant,
+              color: context.palette.onSurfaceVariant,
             ),
           ),
         ),
@@ -134,7 +135,7 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
                 pulseController: _pulseController,
                 transformController: _transformController,
                 onPainterBuilt: (p) => _lastPainter = p,
-                onTapDown: (d) => _onTapDown(d, entries),
+                onTapUp: (d) => _onTapUp(d, entries),
                 onRecord: () => context.push(AppRoutes.record),
               ),
       ),
@@ -151,7 +152,7 @@ class _GalaxyCanvas extends StatelessWidget {
     required this.pulseController,
     required this.transformController,
     required this.onPainterBuilt,
-    required this.onTapDown,
+    required this.onTapUp,
     required this.onRecord,
   });
 
@@ -160,7 +161,7 @@ class _GalaxyCanvas extends StatelessWidget {
   final AnimationController pulseController;
   final TransformationController transformController;
   final void Function(GalaxyPainter) onPainterBuilt;
-  final void Function(TapDownDetails) onTapDown;
+  final void Function(TapUpDetails) onTapUp;
   final VoidCallback onRecord;
 
   @override
@@ -174,7 +175,7 @@ class _GalaxyCanvas extends StatelessWidget {
               gradient: RadialGradient(
                 center: Alignment.center,
                 radius: 1.2,
-                colors: [AppColors.darkSurface, AppColors.darkBackground],
+                colors: [context.palette.surface, context.palette.background],
               ),
             ),
           ),
@@ -189,10 +190,11 @@ class _GalaxyCanvas extends StatelessWidget {
                 entries: entries,
                 highlightedId: highlightedId,
                 animationValue: pulseController.value,
+                starColor: context.palette.onSurface,
               );
               onPainterBuilt(painter);
               return GestureDetector(
-                onTapDown: onTapDown,
+                onTapUp: onTapUp,
                 child: InteractiveViewer(
                   transformationController: transformController,
                   minScale: 0.5,
@@ -268,7 +270,7 @@ class _EmptyStateState extends State<_EmptyState>
             Text(
               l10n.galaxyEmpty,
               style: AppTextStyles.displayMedium.copyWith(
-                color: AppColors.darkOnSurface,
+                color: context.palette.onSurface,
               ),
               textAlign: TextAlign.center,
             ),
@@ -276,7 +278,7 @@ class _EmptyStateState extends State<_EmptyState>
             Text(
               l10n.galaxyEmptySubtitle,
               style: AppTextStyles.bodyMedium.copyWith(
-                color: AppColors.darkOnSurfaceVariant,
+                color: context.palette.onSurfaceVariant,
               ),
               textAlign: TextAlign.center,
             ),

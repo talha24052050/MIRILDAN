@@ -15,6 +15,7 @@ import '../../../../data/models/entry.dart';
 import '../../../../data/repositories/entry_repository.dart';
 import '../../../../data/services/audio_file_service.dart';
 import '../../../sharing/data/sharing_service.dart';
+import '../../../../core/theme/app_palette.dart';
 
 class EntryDetailSheet extends StatefulWidget {
   const EntryDetailSheet({super.key, required this.entry, this.onDeleted});
@@ -50,8 +51,10 @@ class _EntryDetailSheetState extends State<EntryDetailSheet> {
   @override
   Widget build(BuildContext context) {
     final emotionColor = EmotionColor.values.byName(entry.color.name);
-    final dateStr = DateFormat('d MMMM yyyy, HH:mm', 'tr_TR')
-        .format(entry.createdAt);
+    final dateStr = DateFormat(
+      'd MMMM yyyy, HH:mm',
+      'tr_TR',
+    ).format(entry.createdAt);
 
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(
@@ -61,12 +64,9 @@ class _EntryDetailSheetState extends State<EntryDetailSheet> {
         filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
         child: Container(
           decoration: BoxDecoration(
-            color: AppColors.darkSurface.withValues(alpha: 0.88),
+            color: context.palette.surface.withValues(alpha: 0.88),
             border: Border(
-              top: BorderSide(
-                color: Colors.white.withValues(alpha: 0.08),
-                width: 0.5,
-              ),
+              top: BorderSide(color: context.palette.hairline, width: 0.5),
             ),
           ),
           child: Padding(
@@ -86,7 +86,7 @@ class _EntryDetailSheetState extends State<EntryDetailSheet> {
                     width: 36,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: AppColors.darkSurfaceVariant,
+                      color: context.palette.surfaceVariant,
                       borderRadius: BorderRadius.circular(AppRadius.full),
                     ),
                   ),
@@ -115,7 +115,7 @@ class _EntryDetailSheetState extends State<EntryDetailSheet> {
                     Text(
                       dateStr,
                       style: AppTextStyles.labelSmall.copyWith(
-                        color: AppColors.darkOnSurfaceVariant,
+                        color: context.palette.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -133,7 +133,7 @@ class _EntryDetailSheetState extends State<EntryDetailSheet> {
                   Text(
                     entry.text!,
                     style: AppTextStyles.bodyLarge.copyWith(
-                      color: AppColors.darkOnSurface,
+                      color: context.palette.onSurface,
                     ),
                   ),
                 ],
@@ -143,7 +143,7 @@ class _EntryDetailSheetState extends State<EntryDetailSheet> {
                   Text(
                     entry.note!,
                     style: AppTextStyles.bodyMedium.copyWith(
-                      color: AppColors.darkOnSurfaceVariant,
+                      color: context.palette.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -155,14 +155,16 @@ class _EntryDetailSheetState extends State<EntryDetailSheet> {
                   children: [
                     Expanded(
                       child: TextButton.icon(
-                        onPressed:
-                            _sharing ? null : () => _handleShare(context),
+                        onPressed: _sharing
+                            ? null
+                            : () => _handleShare(context),
                         icon: _sharing
                             ? const SizedBox(
                                 width: 16,
                                 height: 16,
                                 child: CircularProgressIndicator(
-                                    strokeWidth: 2),
+                                  strokeWidth: 2,
+                                ),
                               )
                             : const Icon(Icons.share_outlined, size: 18),
                         label: Text(context.l10n.share),
@@ -172,7 +174,8 @@ class _EntryDetailSheetState extends State<EntryDetailSheet> {
                       child: TextButton(
                         onPressed: () => _handleDelete(context),
                         style: TextButton.styleFrom(
-                            foregroundColor: AppColors.error),
+                          foregroundColor: AppColors.error,
+                        ),
                         child: Text(context.l10n.listViewDeleteTitle),
                       ),
                     ),
@@ -233,16 +236,16 @@ class _AudioRow extends StatelessWidget {
 
     return Row(
       children: [
-        const Icon(
+        Icon(
           Icons.mic_rounded,
           size: 16,
-          color: AppColors.darkOnSurfaceVariant,
+          color: context.palette.onSurfaceVariant,
         ),
         const SizedBox(width: AppSpacing.xs),
         Text(
           duration,
           style: AppTextStyles.labelSmall.copyWith(
-            color: AppColors.darkOnSurfaceVariant,
+            color: context.palette.onSurfaceVariant,
           ),
         ),
       ],

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/constants/app_text_styles.dart';
 import '../../../core/constants/emotion_colors.dart';
@@ -13,6 +12,7 @@ import '../../../core/widgets/confirm_dialog.dart';
 import '../../../data/models/entry.dart';
 import '../../../data/repositories/entry_repository.dart';
 import '../../../data/services/audio_file_service.dart';
+import '../../../core/theme/app_palette.dart';
 
 class ColorPickerScreen extends StatefulWidget {
   const ColorPickerScreen({
@@ -75,7 +75,7 @@ class _ColorPickerScreenState extends State<ColorPickerScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(context.l10n.recordSaveError),
-          backgroundColor: AppColors.darkSurface,
+          backgroundColor: context.palette.surface,
         ),
       );
     }
@@ -115,12 +115,12 @@ class _ColorPickerScreenState extends State<ColorPickerScreen> {
         if (!_saving) await _cancel();
       },
       child: Scaffold(
-        backgroundColor: AppColors.darkBackground,
+        backgroundColor: context.palette.background,
         appBar: AppBar(
-          backgroundColor: AppColors.darkBackground,
+          backgroundColor: context.palette.background,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: AppColors.darkOnSurface),
+            icon: Icon(Icons.arrow_back, color: context.palette.onSurface),
             onPressed: _saving ? null : _cancel,
           ),
         ),
@@ -130,85 +130,85 @@ class _ColorPickerScreenState extends State<ColorPickerScreen> {
               maxWidth: isTablet(context) ? 480 : double.infinity,
             ),
             child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.l10n.recordColorTitle,
-                style: AppTextStyles.headlineLarge.copyWith(
-                  color: AppColors.darkOnSurface,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xxl),
-              _ColorGrid(
-                selected: _selected,
-                onSelect: (c) {
-                  HapticFeedback.selectionClick();
-                  setState(() => _selected = c);
-                },
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              Text(
-                context.l10n.recordAddNote,
-                style: AppTextStyles.bodyMedium.copyWith(
-                  color: AppColors.darkOnSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              TextField(
-                controller: _noteController,
-                style: AppTextStyles.bodyLarge.copyWith(
-                  color: AppColors.darkOnSurface,
-                ),
-                decoration: InputDecoration(
-                  hintText: context.l10n.recordNoteHint,
-                  hintStyle: AppTextStyles.bodyLarge.copyWith(
-                    color: AppColors.darkOnSurfaceVariant,
-                  ),
-                  filled: true,
-                  fillColor: AppColors.darkSurfaceVariant,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                    borderSide: BorderSide.none,
-                  ),
-                  contentPadding: const EdgeInsets.all(AppSpacing.md),
-                ),
-                maxLines: 3,
-              ),
-              const SizedBox(height: AppSpacing.xxl),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: (_selected != null && !_saving) ? _save : null,
-                  child: _saving
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                      : Text(context.l10n.recordSave),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              SizedBox(
-                width: double.infinity,
-                child: TextButton(
-                  onPressed: _saving ? null : _cancel,
-                  child: Text(
-                    context.l10n.recordCancel,
-                    style: AppTextStyles.bodyMedium.copyWith(
-                      color: AppColors.darkOnSurfaceVariant,
+              padding: const EdgeInsets.all(AppSpacing.xl),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.recordColorTitle,
+                    style: AppTextStyles.headlineLarge.copyWith(
+                      color: context.palette.onSurface,
                     ),
                   ),
-                ),
+                  const SizedBox(height: AppSpacing.xxl),
+                  _ColorGrid(
+                    selected: _selected,
+                    onSelect: (c) {
+                      HapticFeedback.selectionClick();
+                      setState(() => _selected = c);
+                    },
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
+                  Text(
+                    context.l10n.recordAddNote,
+                    style: AppTextStyles.bodyMedium.copyWith(
+                      color: context.palette.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  TextField(
+                    controller: _noteController,
+                    style: AppTextStyles.bodyLarge.copyWith(
+                      color: context.palette.onSurface,
+                    ),
+                    decoration: InputDecoration(
+                      hintText: context.l10n.recordNoteHint,
+                      hintStyle: AppTextStyles.bodyLarge.copyWith(
+                        color: context.palette.onSurfaceVariant,
+                      ),
+                      filled: true,
+                      fillColor: context.palette.surfaceVariant,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                        borderSide: BorderSide.none,
+                      ),
+                      contentPadding: const EdgeInsets.all(AppSpacing.md),
+                    ),
+                    maxLines: 3,
+                  ),
+                  const SizedBox(height: AppSpacing.xxl),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: (_selected != null && !_saving) ? _save : null,
+                      child: _saving
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : Text(context.l10n.recordSave),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  SizedBox(
+                    width: double.infinity,
+                    child: TextButton(
+                      onPressed: _saving ? null : _cancel,
+                      child: Text(
+                        context.l10n.recordCancel,
+                        style: AppTextStyles.bodyMedium.copyWith(
+                          color: context.palette.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
           ),
         ),
       ),
@@ -259,7 +259,7 @@ class _ColorGrid extends StatelessWidget {
                         ]
                       : null,
                   border: isSelected
-                      ? Border.all(color: Colors.white, width: 2)
+                      ? Border.all(color: context.palette.onSurface, width: 2)
                       : null,
                 ),
               ),
@@ -268,8 +268,8 @@ class _ColorGrid extends StatelessWidget {
                 e.labelTr,
                 style: AppTextStyles.labelSmall.copyWith(
                   color: isSelected
-                      ? AppColors.darkOnSurface
-                      : AppColors.darkOnSurfaceVariant,
+                      ? context.palette.onSurface
+                      : context.palette.onSurfaceVariant,
                 ),
               ),
             ],

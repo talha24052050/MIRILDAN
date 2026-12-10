@@ -12,6 +12,7 @@ import '../../../../data/models/entry.dart';
 import '../../../../data/repositories/entry_repository.dart';
 import '../../../../data/services/audio_file_service.dart';
 import '../../providers/list_view_providers.dart';
+import '../../../../core/theme/app_palette.dart';
 
 class EntryListTile extends ConsumerWidget {
   const EntryListTile({super.key, required this.entry});
@@ -77,14 +78,14 @@ class EntryListTile extends ConsumerWidget {
                               size: AppSize.iconSizeSm,
                               color: isCurrentEntry
                                   ? emotionColor.color
-                                  : AppColors.darkOnSurfaceVariant,
+                                  : context.palette.onSurfaceVariant,
                             ),
                           ),
                         Expanded(
                           child: Text(
                             _contentPreview,
                             style: AppTextStyles.bodyMedium.copyWith(
-                              color: AppColors.darkOnSurface,
+                              color: context.palette.onSurface,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -98,7 +99,7 @@ class EntryListTile extends ConsumerWidget {
                         child: Text(
                           entry.note!,
                           style: AppTextStyles.bodySmall.copyWith(
-                            color: AppColors.darkOnSurfaceVariant,
+                            color: context.palette.onSurfaceVariant,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -111,7 +112,7 @@ class EntryListTile extends ConsumerWidget {
               Text(
                 _timeLabel(entry.createdAt),
                 style: AppTextStyles.labelSmall.copyWith(
-                  color: AppColors.darkOnSurfaceVariant,
+                  color: context.palette.onSurfaceVariant,
                 ),
               ),
             ],

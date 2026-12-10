@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/localization/l10n_extensions.dart';
+import '../../../../core/theme/app_palette.dart';
 
 class DateGroupHeader extends StatelessWidget {
   const DateGroupHeader({super.key, required this.date});
@@ -23,7 +23,7 @@ class DateGroupHeader extends StatelessWidget {
       child: Text(
         _label(context, date),
         style: AppTextStyles.labelSmall.copyWith(
-          color: AppColors.darkOnSurfaceVariant,
+          color: context.palette.onSurfaceVariant,
           letterSpacing: 0.8,
         ),
       ),

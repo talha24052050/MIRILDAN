@@ -15,6 +15,7 @@ import 'widgets/date_group_header.dart';
 import 'widgets/entry_list_tile.dart';
 import 'widgets/filter_bar.dart';
 import 'widgets/mini_player_bar.dart';
+import '../../../core/theme/app_palette.dart';
 
 // FilterBar yüksekliği — Stack içi padding hesabı için
 const double _kFilterBarHeight = 52.0;
@@ -50,12 +51,12 @@ class ListViewScreen extends ConsumerWidget {
     final hasPlayer = currentEntry != null;
 
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: context.palette.background,
       appBar: AppBar(
-        backgroundColor: AppColors.darkBackground,
+        backgroundColor: context.palette.background,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.darkOnSurface),
+          icon: Icon(Icons.arrow_back, color: context.palette.onSurface),
           onPressed: () {
             if (context.canPop()) context.pop();
           },
@@ -63,7 +64,7 @@ class ListViewScreen extends ConsumerWidget {
         title: Text(
           l10n.listViewTitle,
           style: AppTextStyles.headlineLarge.copyWith(
-            color: AppColors.darkOnSurface,
+            color: context.palette.onSurface,
           ),
         ),
       ),
@@ -86,12 +87,7 @@ class ListViewScreen extends ConsumerWidget {
           ),
 
           // Glass filter bar — üstte sabitleniş
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: _GlassFilterBar(),
-          ),
+          Positioned(top: 0, left: 0, right: 0, child: _GlassFilterBar()),
 
           // Glass mini player — yalnızca aktif oynatma varsa altta gösterilir
           if (hasPlayer)
@@ -121,12 +117,9 @@ class _GlassFilterBar extends StatelessWidget {
         child: Container(
           height: _kFilterBarHeight,
           decoration: BoxDecoration(
-            color: AppColors.darkBackground.withValues(alpha: 0.72),
+            color: context.palette.background.withValues(alpha: 0.72),
             border: Border(
-              bottom: BorderSide(
-                color: Colors.white.withValues(alpha: 0.06),
-                width: 0.5,
-              ),
+              bottom: BorderSide(color: context.palette.hairline, width: 0.5),
             ),
           ),
           child: const FilterBar(),
@@ -148,12 +141,9 @@ class _GlassMiniPlayer extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
         child: Container(
           decoration: BoxDecoration(
-            color: AppColors.darkSurface.withValues(alpha: 0.78),
+            color: context.palette.surface.withValues(alpha: 0.78),
             border: Border(
-              top: BorderSide(
-                color: Colors.white.withValues(alpha: 0.07),
-                width: 0.5,
-              ),
+              top: BorderSide(color: context.palette.hairline, width: 0.5),
             ),
           ),
           child: MiniPlayerBar(entry: entry),
@@ -195,7 +185,11 @@ class _EntryList extends StatelessWidget {
   static List<Object> _buildItems(List<Entry> entries) {
     final groups = <DateTime, List<Entry>>{};
     for (final e in entries) {
-      final key = DateTime(e.createdAt.year, e.createdAt.month, e.createdAt.day);
+      final key = DateTime(
+        e.createdAt.year,
+        e.createdAt.month,
+        e.createdAt.day,
+      );
       (groups[key] ??= []).add(e);
     }
 
@@ -247,8 +241,10 @@ class _EmptyStateState extends State<_EmptyState>
     return Center(
       child: AnimatedBuilder(
         animation: _floatAnim,
-        builder: (_, child) =>
-            Transform.translate(offset: Offset(0, _floatAnim.value), child: child),
+        builder: (_, child) => Transform.translate(
+          offset: Offset(0, _floatAnim.value),
+          child: child,
+        ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
           child: Column(
@@ -257,7 +253,7 @@ class _EmptyStateState extends State<_EmptyState>
               Text(
                 l10n.listViewEmpty,
                 style: AppTextStyles.headlineMedium.copyWith(
-                  color: AppColors.darkOnSurface,
+                  color: context.palette.onSurface,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -265,7 +261,7 @@ class _EmptyStateState extends State<_EmptyState>
               Text(
                 l10n.listViewEmptySubtitle,
                 style: AppTextStyles.bodyMedium.copyWith(
-                  color: AppColors.darkOnSurfaceVariant,
+                  color: context.palette.onSurfaceVariant,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -284,7 +280,7 @@ class _ErrorState extends StatelessWidget {
       child: Text(
         context.l10n.recordSaveError,
         style: AppTextStyles.bodyMedium.copyWith(
-          color: AppColors.darkOnSurfaceVariant,
+          color: context.palette.onSurfaceVariant,
         ),
       ),
     );

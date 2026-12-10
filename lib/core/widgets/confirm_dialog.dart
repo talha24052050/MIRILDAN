@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_spacing.dart';
 import '../constants/app_text_styles.dart';
+import '../theme/app_palette.dart';
 
 Future<bool> showConfirmDialog({
   required BuildContext context,
@@ -14,20 +15,20 @@ Future<bool> showConfirmDialog({
   return await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          backgroundColor: AppColors.darkSurface,
+          backgroundColor: context.palette.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadius.lg),
           ),
           title: Text(
             title,
             style: AppTextStyles.headlineMedium.copyWith(
-              color: AppColors.darkOnSurface,
+              color: context.palette.onSurface,
             ),
           ),
           content: Text(
             body,
             style: AppTextStyles.bodyMedium.copyWith(
-              color: AppColors.darkOnSurfaceVariant,
+              color: context.palette.onSurfaceVariant,
             ),
           ),
           actions: [

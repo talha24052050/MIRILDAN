@@ -222,7 +222,9 @@ void main() {
         audioPlayerServiceProvider.overrideWithValue(_FakeAudioPlayerService()),
         playerProvider.overrideWith(() => _FakePlayerNotifier()),
       ],
-      child: _l10nApp(home: Scaffold(body: EntryListTile(entry: entry))),
+      child: _l10nApp(
+        home: Scaffold(body: EntryListTile(entry: entry)),
+      ),
     );
 
     testWidgets('metin kaydı — içeriği gösterir', (tester) async {

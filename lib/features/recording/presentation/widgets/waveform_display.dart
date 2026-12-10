@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_spacing.dart';
+import '../../../../core/theme/app_palette.dart';
 
 class WaveformDisplay extends StatelessWidget {
   const WaveformDisplay({
@@ -65,7 +66,7 @@ class WaveformDisplay extends StatelessWidget {
             decoration: BoxDecoration(
               color: isRecording
                   ? AppColors.accent.withValues(alpha: 0.5 + (i % 3) * 0.17)
-                  : AppColors.darkSurfaceVariant,
+                  : context.palette.surfaceVariant,
               borderRadius: BorderRadius.circular(AppRadius.sm / 2),
             ),
           );

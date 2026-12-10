@@ -8,6 +8,7 @@ import '../../../../core/constants/emotion_colors.dart';
 import '../../../../core/localization/l10n_extensions.dart';
 import '../../../../data/models/entry.dart';
 import '../../providers/list_view_providers.dart';
+import '../../../../core/theme/app_palette.dart';
 
 class FilterBar extends ConsumerWidget {
   const FilterBar({super.key});
@@ -95,13 +96,13 @@ class _FilterChip extends StatelessWidget {
           vertical: AppSpacing.xs,
         ),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.accent : AppColors.darkSurfaceVariant,
+          color: isSelected ? AppColors.accent : context.palette.surfaceVariant,
           borderRadius: BorderRadius.circular(AppRadius.full),
         ),
         child: Text(
           label,
           style: AppTextStyles.labelSmall.copyWith(
-            color: isSelected ? Colors.white : AppColors.darkOnSurfaceVariant,
+            color: isSelected ? Colors.white : context.palette.onSurfaceVariant,
           ),
         ),
       ),
@@ -131,7 +132,9 @@ class _ColorChip extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: emotionColor.color,
-          border: isSelected ? Border.all(color: Colors.white, width: 2) : null,
+          border: isSelected
+              ? Border.all(color: context.palette.onSurface, width: 2)
+              : null,
           boxShadow: isSelected
               ? [
                   BoxShadow(

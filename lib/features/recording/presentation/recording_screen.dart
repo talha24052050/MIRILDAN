@@ -14,6 +14,7 @@ import '../domain/recording_state.dart';
 import '../providers/recording_providers.dart';
 import 'widgets/record_button.dart';
 import 'widgets/waveform_display.dart';
+import '../../../core/theme/app_palette.dart';
 
 class RecordingScreen extends ConsumerStatefulWidget {
   const RecordingScreen({super.key});
@@ -113,12 +114,12 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
         await _handleClose();
       },
       child: Scaffold(
-        backgroundColor: AppColors.darkBackground,
+        backgroundColor: context.palette.background,
         appBar: AppBar(
-          backgroundColor: AppColors.darkBackground,
+          backgroundColor: context.palette.background,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.close, color: AppColors.darkOnSurface),
+            icon: Icon(Icons.close, color: context.palette.onSurface),
             onPressed: _handleClose,
           ),
           actions: [
@@ -163,7 +164,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
           child: Text(
             DurationFormatter.format(elapsed),
             style: AppTextStyles.displayMedium.copyWith(
-              color: AppColors.darkOnSurface,
+              color: context.palette.onSurface,
             ),
           ),
         ),
@@ -180,7 +181,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
         Text(
           isRecording ? context.l10n.recordRelease : context.l10n.recordHold,
           style: AppTextStyles.bodyMedium.copyWith(
-            color: AppColors.darkOnSurfaceVariant,
+            color: context.palette.onSurfaceVariant,
           ),
         ),
         const SizedBox(height: AppSpacing.xl),
@@ -202,15 +203,15 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
         TextField(
           controller: _textController,
           style: AppTextStyles.bodyLarge.copyWith(
-            color: AppColors.darkOnSurface,
+            color: context.palette.onSurface,
           ),
           decoration: InputDecoration(
             hintText: context.l10n.recordTextHint,
             hintStyle: AppTextStyles.bodyLarge.copyWith(
-              color: AppColors.darkOnSurfaceVariant,
+              color: context.palette.onSurfaceVariant,
             ),
             filled: true,
-            fillColor: AppColors.darkSurfaceVariant,
+            fillColor: context.palette.surfaceVariant,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppRadius.md),
               borderSide: BorderSide.none,
@@ -230,7 +231,7 @@ class _RecordingScreenState extends ConsumerState<RecordingScreen> {
                 style: AppTextStyles.labelSmall.copyWith(
                   color: currentLength >= maxLength!
                       ? AppColors.error
-                      : AppColors.darkOnSurfaceVariant,
+                      : context.palette.onSurfaceVariant,
                 ),
               ),
           autofocus: true,

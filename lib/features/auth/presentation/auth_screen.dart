@@ -9,6 +9,7 @@ import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/router/app_router.dart';
 import '../../../data/repositories/preferences_repository.dart';
 import '../providers/auth_providers.dart';
+import '../../../core/theme/app_palette.dart';
 
 class AuthScreen extends ConsumerStatefulWidget {
   const AuthScreen({super.key});
@@ -78,16 +79,17 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     final l10n = context.l10n;
     final authState = ref.watch(authProvider);
     final isLoading = authState is AuthActionLoading;
-    final errorMessage =
-        authState is AuthActionError ? authState.message : null;
+    final errorMessage = authState is AuthActionError
+        ? authState.message
+        : null;
 
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: context.palette.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.darkOnSurface),
+          icon: Icon(Icons.arrow_back, color: context.palette.onSurface),
           onPressed: isLoading ? null : () => context.pop(),
         ),
       ),
@@ -99,7 +101,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             Text(
               _isLogin ? l10n.authSignInTitle : l10n.authCreateAccountTitle,
               style: AppTextStyles.headlineLarge.copyWith(
-                color: AppColors.darkOnSurface,
+                color: context.palette.onSurface,
               ),
             ),
             const SizedBox(height: AppSpacing.xxl),
@@ -113,9 +115,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
 
             Row(
               children: [
-                const Expanded(
-                  child: Divider(color: AppColors.darkSurfaceVariant),
-                ),
+                Expanded(child: Divider(color: context.palette.surfaceVariant)),
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.md,
@@ -123,13 +123,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   child: Text(
                     l10n.authOrDivider,
                     style: AppTextStyles.bodySmall.copyWith(
-                      color: AppColors.darkOnSurfaceVariant,
+                      color: context.palette.onSurfaceVariant,
                     ),
                   ),
                 ),
-                const Expanded(
-                  child: Divider(color: AppColors.darkSurfaceVariant),
-                ),
+                Expanded(child: Divider(color: context.palette.surfaceVariant)),
               ],
             ),
             const SizedBox(height: AppSpacing.md),
@@ -139,7 +137,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
               style: AppTextStyles.bodyLarge.copyWith(
-                color: AppColors.darkOnSurface,
+                color: context.palette.onSurface,
               ),
               decoration: _inputDecoration(l10n.authEmailHint),
               enabled: !isLoading,
@@ -152,7 +150,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _submitEmailForm(),
               style: AppTextStyles.bodyLarge.copyWith(
-                color: AppColors.darkOnSurface,
+                color: context.palette.onSurface,
               ),
               decoration: _inputDecoration(l10n.authPasswordHint).copyWith(
                 suffixIcon: IconButton(
@@ -160,7 +158,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                     _obscurePassword
                         ? Icons.visibility_off_outlined
                         : Icons.visibility_outlined,
-                    color: AppColors.darkOnSurfaceVariant,
+                    color: context.palette.onSurfaceVariant,
                   ),
                   onPressed: () =>
                       setState(() => _obscurePassword = !_obscurePassword),
@@ -173,8 +171,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               const SizedBox(height: AppSpacing.sm),
               Text(
                 errorMessage,
-                style:
-                    AppTextStyles.bodySmall.copyWith(color: AppColors.error),
+                style: AppTextStyles.bodySmall.copyWith(color: AppColors.error),
               ),
             ],
 
@@ -193,9 +190,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                           color: Colors.white,
                         ),
                       )
-                    : Text(
-                        _isLogin ? l10n.authSignIn : l10n.authCreateAccount,
-                      ),
+                    : Text(_isLogin ? l10n.authSignIn : l10n.authCreateAccount),
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -208,7 +203,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                 child: Text(
                   _isLogin ? l10n.authNoAccount : l10n.authHaveAccount,
                   style: AppTextStyles.bodyMedium.copyWith(
-                    color: AppColors.darkOnSurfaceVariant,
+                    color: context.palette.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -222,7 +217,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                 child: Text(
                   l10n.onboardingSkip,
                   style: AppTextStyles.bodyMedium.copyWith(
-                    color: AppColors.darkOnSurfaceVariant,
+                    color: context.palette.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -237,10 +232,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     return InputDecoration(
       hintText: hint,
       hintStyle: AppTextStyles.bodyLarge.copyWith(
-        color: AppColors.darkOnSurfaceVariant,
+        color: context.palette.onSurfaceVariant,
       ),
       filled: true,
-      fillColor: AppColors.darkSurfaceVariant,
+      fillColor: context.palette.surfaceVariant,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppRadius.md),
         borderSide: BorderSide.none,
@@ -269,15 +264,15 @@ class _SocialButton extends StatelessWidget {
       width: double.infinity,
       child: OutlinedButton.icon(
         onPressed: onPressed,
-        icon: Icon(icon, color: AppColors.darkOnSurface),
+        icon: Icon(icon, color: context.palette.onSurface),
         label: Text(
           label,
           style: AppTextStyles.bodyMedium.copyWith(
-            color: AppColors.darkOnSurface,
+            color: context.palette.onSurface,
           ),
         ),
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: AppColors.darkSurfaceVariant),
+          side: BorderSide(color: context.palette.surfaceVariant),
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadius.md),
