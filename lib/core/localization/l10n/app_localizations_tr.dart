@@ -357,6 +357,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bugün bir şey hissettiysen, bırakmak için buradayız. 🌙';
 
   @override
+  String get authErrorNotConfigured =>
+      'Hesap girişi bu sürümde henüz açık değil. Misafir olarak devam edebilirsin.';
+
+  @override
   String get authErrorGoogleAborted => 'Google girişi iptal edildi.';
 
   @override

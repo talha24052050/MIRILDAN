@@ -32,3 +32,8 @@ google-services.json
 GoogleService-Info.plist
 .env
 **/firebase_options.dart
+
+# Android imza anahtarı
+android/key.properties
+*.jks
+*.keystore

@@ -112,6 +112,7 @@
   "notifChannelName": "Günlük hatırlatma",
   "notifChannelDescription": "Mırıldan'ın nazik günlük hatırlatmaları",
   "notifReminderBody": "Bugün bir şey hissettiysen, bırakmak için buradayız. 🌙",
+  "authErrorNotConfigured": "Hesap girişi bu sürümde henüz açık değil. Misafir olarak devam edebilirsin.",
   "authErrorGoogleAborted": "Google girişi iptal edildi.",
   "authErrorGoogleFailed": "Google kimlik doğrulaması başarısız oldu.",
   "authErrorUserNotFound": "Bu e-posta ile kayıtlı hesap bulunamadı.",

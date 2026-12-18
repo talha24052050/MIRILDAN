@@ -78,7 +78,21 @@ flutter gen-l10n
 flutter analyze && flutter test
 ```
 
-Firebase (isteğe bağlı hesap) için `flutterfire configure` ile config dosyaları eklenmelidir; eklenmezse uygulama misafir modda çalışır.
+### Google ile giriş (Android)
+
+Yapılandırılmazsa uygulama misafir modda çalışır. Açmak için:
+
+1. Sabit bir imza anahtarı oluştur: `keytool -genkey -v -keystore mirildan.jks -keyalg RSA -keysize 2048 -validity 10000 -alias mirildan`
+2. SHA-1'ini al: `keytool -list -v -keystore mirildan.jks -alias mirildan`
+3. Firebase Console'da proje aç, Authentication → Google sağlayıcısını etkinleştir, `com.mirildan.mirildan` paket adıyla Android uygulaması ekle ve SHA-1'i gir, `google-services.json` dosyasını indir.
+4. GitHub → Settings → Secrets and variables → Actions altına şu sırları ekle:
+   - `ANDROID_KEYSTORE_BASE64`: `mirildan.jks` dosyasının base64 hali
+   - `ANDROID_KEYSTORE_PASSWORD`: anahtar şifresi
+   - `ANDROID_KEY_ALIAS`: `mirildan`
+   - `GOOGLE_SERVICES_JSON`: `google-services.json` dosyasının içeriği
+5. Actions'ta derlemeyi yeniden çalıştır; çıkan APK'da Google ile giriş çalışır.
+
+Yerelde denemek için `google-services.json` dosyasını `android/app/` altına koy ve kendi debug anahtarının SHA-1'ini de Firebase'e ekle. Bu dosya ve anahtar repoya eklenmez.
 
 ---
 
