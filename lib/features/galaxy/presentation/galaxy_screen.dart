@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_spacing.dart';
-import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/app_text_styles.dart';
+import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/router/app_router.dart';
 import '../../../data/models/entry.dart';
 import '../providers/galaxy_providers.dart';
@@ -104,6 +104,13 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
             ),
             onPressed: () => context.push(AppRoutes.listView),
           ),
+          IconButton(
+            icon: const Icon(
+              Icons.settings_outlined,
+              color: AppColors.darkOnSurface,
+            ),
+            onPressed: () => context.push(AppRoutes.settings),
+          ),
           const SizedBox(width: AppSpacing.xs),
         ],
       ),
@@ -113,7 +120,7 @@ class _GalaxyScreenState extends ConsumerState<GalaxyScreen>
         ),
         error: (e, _) => Center(
           child: Text(
-            AppStrings.recordSaveError,
+            context.l10n.recordSaveError,
             style: AppTextStyles.bodyMedium.copyWith(
               color: AppColors.darkOnSurfaceVariant,
             ),
@@ -213,35 +220,70 @@ class _GalaxyCanvas extends StatelessWidget {
 
 // ── Boş durum ─────────────────────────────────────────────────────────────────
 
-class _EmptyState extends StatelessWidget {
+class _EmptyState extends StatefulWidget {
   const _EmptyState({required this.onRecord});
 
   final VoidCallback onRecord;
 
   @override
+  State<_EmptyState> createState() => _EmptyStateState();
+}
+
+class _EmptyStateState extends State<_EmptyState>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _floatController;
+  late final Animation<double> _floatAnim;
+
+  @override
+  void initState() {
+    super.initState();
+    _floatController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 3200),
+    )..repeat(reverse: true);
+    _floatAnim = Tween<double>(begin: -10.0, end: 10.0).animate(
+      CurvedAnimation(parent: _floatController, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _floatController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            AppStrings.galaxyEmpty,
-            style: AppTextStyles.displayMedium.copyWith(
-              color: AppColors.darkOnSurface,
+      child: AnimatedBuilder(
+        animation: _floatAnim,
+        builder: (_, child) => Transform.translate(
+          offset: Offset(0, _floatAnim.value),
+          child: child,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              l10n.galaxyEmpty,
+              style: AppTextStyles.displayMedium.copyWith(
+                color: AppColors.darkOnSurface,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            AppStrings.galaxyEmptySubtitle,
-            style: AppTextStyles.bodyMedium.copyWith(
-              color: AppColors.darkOnSurfaceVariant,
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              l10n.galaxyEmptySubtitle,
+              style: AppTextStyles.bodyMedium.copyWith(
+                color: AppColors.darkOnSurfaceVariant,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: AppSpacing.xxl),
-          _RecordButton(onPressed: onRecord),
-        ],
+            const SizedBox(height: AppSpacing.xxl),
+            _RecordButton(onPressed: widget.onRecord),
+          ],
+        ),
       ),
     );
   }
