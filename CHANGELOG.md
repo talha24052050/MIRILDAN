@@ -7,6 +7,40 @@ Format: [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/)
 
 ## [Unreleased]
 
+## Aşama 12 — Paylaşım Özelliği
+
+**Branch:** `feature/phase-12-sharing` | **Tarih:** Nisan 2026
+
+### Eklendi
+- `lib/features/sharing/presentation/widgets/share_card_widget.dart` — Anı kartı widget'ı: duygu rengi gradient arka plan, içerik (ses/metin/karışık), tarih ve uygulama adı
+- `lib/features/sharing/data/sharing_service.dart` — `SharingService` singleton: `Overlay` ile görünmez render → PNG → `SharePlus.instance.share(ShareParams)`
+- `test/features/sharing/sharing_test.dart` — 7 widget testi (ShareCardWidget × 5, EntryDetailSheet paylaş butonu × 2)
+
+### Değişti
+- `EntryDetailSheet`: `StatelessWidget` → `StatefulWidget`; Paylaş + Sil butonları yan yana Row; paylaş tıklanınca loading state
+
+---
+
+## Aşama 10 — Bildirimler, Ayarlar, Tema Seçenekleri
+
+**Branch:** `feature/phase-10-settings` | **Tarih:** Nisan 2026
+
+### Eklendi
+- `lib/features/settings/data/notification_service.dart` — `flutter_local_notifications` v21 wrapper: günlük tekrarlayan hatırlatma, izin isteme, iptal
+- `lib/features/settings/providers/notification_provider.dart` — bildirim açma/kapatma ve saat seçimi; `SharedPreferences`'e kalıcı kaydeder
+- `lib/features/settings/presentation/settings_screen.dart` — Görünüm (tema/dil), Bildirimler, Hesap ve Veri bölümleri; Google/e-posta hesabı veya misafir gösterimi
+- `test/features/settings/settings_screen_test.dart` — 8 widget + unit testi
+- `timezone: ^0.11.0` bağımlılığı eklendi
+
+### Değişti
+- `ThemeNotifier`: seçilen tema `SharedPreferences`'a kaydedilip uygulama açılışında yükleniyor
+- `LocaleNotifier`: seçilen dil `SharedPreferences`'a kaydedilip uygulama açılışında yükleniyor
+- `app_router.dart`: `/settings` rotası artık `SettingsScreen`'e bağlı (placeholder değil)
+- `main.dart`: `NotificationService.instance.init()` startup'ta çağrılıyor
+- Tüm kaynak dosyalara `dart format` uygulandı
+
+---
+
 ## Aşama 9 — Onboarding ve Hesap Sistemi
 
 **Branch:** `feature/phase-9-onboarding` | **Tarih:** Nisan 2026

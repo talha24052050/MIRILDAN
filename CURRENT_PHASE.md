@@ -16,17 +16,19 @@
 | 7 | Kayıt Listesi, Oynatma ve Filtreleme | `feature/phase-7-list-playback` | ✅ |
 | 8 | Galaxy Görünümü | `feature/phase-8-galaxy` | ✅ |
 | 9 | Onboarding ve Hesap Sistemi | `feature/phase-9-onboarding` | ✅ |
+| 10 | Bildirimler, Ayarlar, Tema Seçenekleri | `feature/phase-10-settings` | ✅ |
+| 11 | Minimal Streak/Rozet Sistemi | — | ⏭️ Atlandı |
+| 12 | Paylaşım Özelliği | `feature/phase-12-sharing` | ✅ |
 
 ---
 
-## Sıradaki Aşama: Aşama 10 — Bildirimler, Ayarlar, Tema Seçenekleri
+## Sıradaki Aşama: Aşama 13 — Çok Dilli Destek + Tablet Optimizasyonu + Son Cilalama
 
 **Durum:** Bekliyor (kullanıcı onayı bekleniyor)
-**Branch:** `feature/phase-10-settings` (henüz açılmadı)
+**Branch:** `feature/phase-13-polish` (henüz açılmadı)
 
 ### Yapılacaklar
 
-- [ ] Bildirim sistemi (flutter_local_notifications)
-- [ ] Ayarlar ekranı (tema, dil, bildirim zamanı)
-- [ ] Tema seçenekleri (4 tema arası geçiş)
-- [ ] Dil seçimi (TR/EN)
+- [ ] İngilizce çevirilerin tamamlanması
+- [ ] Tablet layout adaptasyonu (responsive UI)
+- [ ] Genel polish: animasyonlar, edge case'ler, son hata düzeltmeleri
