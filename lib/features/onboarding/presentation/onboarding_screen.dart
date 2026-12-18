@@ -9,6 +9,7 @@ import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../data/repositories/preferences_repository.dart';
+import '../../../core/theme/app_palette.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -74,7 +75,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     ];
 
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -94,7 +95,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   maxWidth: isTablet(context) ? 480 : double.infinity,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xl,
+                  ),
                   child: _isLastPage
                       ? _LastPageActions(
                           onGuest: _continueAsGuest,
@@ -137,7 +140,7 @@ class _OnboardingPage extends StatelessWidget {
           Text(
             title,
             style: AppTextStyles.displayMedium.copyWith(
-              color: AppColors.darkOnSurface,
+              color: context.palette.onSurface,
             ),
             textAlign: TextAlign.center,
           ),
@@ -145,7 +148,7 @@ class _OnboardingPage extends StatelessWidget {
           Text(
             subtitle,
             style: AppTextStyles.bodyLarge.copyWith(
-              color: AppColors.darkOnSurfaceVariant,
+              color: context.palette.onSurfaceVariant,
             ),
             textAlign: TextAlign.center,
           ),
@@ -177,7 +180,7 @@ class _PageIndicator extends StatelessWidget {
           decoration: BoxDecoration(
             color: isActive
                 ? AppColors.accent
-                : AppColors.darkOnSurfaceVariant.withValues(alpha: 0.4),
+                : context.palette.onSurfaceVariant.withValues(alpha: 0.4),
             borderRadius: BorderRadius.circular(4),
           ),
         );
@@ -236,7 +239,7 @@ class _LastPageActions extends StatelessWidget {
             child: Text(
               l10n.onboardingSkip,
               style: AppTextStyles.bodyMedium.copyWith(
-                color: AppColors.darkOnSurfaceVariant,
+                color: context.palette.onSurfaceVariant,
               ),
             ),
           ),

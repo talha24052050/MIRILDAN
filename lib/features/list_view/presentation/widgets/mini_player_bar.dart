@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/constants/emotion_colors.dart';
 import '../../../../core/utils/duration_formatter.dart';
 import '../../../../data/models/entry.dart';
 import '../../providers/list_view_providers.dart';
+import '../../../../core/theme/app_palette.dart';
 
 class MiniPlayerBar extends ConsumerWidget {
   const MiniPlayerBar({super.key, required this.entry});
@@ -21,7 +21,7 @@ class MiniPlayerBar extends ConsumerWidget {
     final emotionColor = EmotionColor.values.byName(entry.color.name);
 
     return Container(
-      color: AppColors.darkSurface,
+      color: context.palette.surface,
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.xl,
         vertical: AppSpacing.sm,
@@ -44,17 +44,17 @@ class MiniPlayerBar extends ConsumerWidget {
                 child: Text(
                   _entryPreview(entry),
                   style: AppTextStyles.bodySmall.copyWith(
-                    color: AppColors.darkOnSurface,
+                    color: context.palette.onSurface,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
               IconButton(
-                icon: const Icon(
+                icon: Icon(
                   Icons.close,
                   size: AppSize.iconSizeSm,
-                  color: AppColors.darkOnSurfaceVariant,
+                  color: context.palette.onSurfaceVariant,
                 ),
                 onPressed: notifier.stop,
               ),
@@ -79,7 +79,7 @@ class MiniPlayerBar extends ConsumerWidget {
                   Text(
                     DurationFormatter.format(position),
                     style: AppTextStyles.labelSmall.copyWith(
-                      color: AppColors.darkOnSurfaceVariant,
+                      color: context.palette.onSurfaceVariant,
                     ),
                   ),
                   Expanded(
@@ -93,7 +93,7 @@ class MiniPlayerBar extends ConsumerWidget {
                           overlayRadius: 12,
                         ),
                         activeTrackColor: emotionColor.color,
-                        inactiveTrackColor: AppColors.darkSurfaceVariant,
+                        inactiveTrackColor: context.palette.surfaceVariant,
                         thumbColor: emotionColor.color,
                         overlayColor: emotionColor.color.withValues(alpha: 0.2),
                       ),
@@ -110,7 +110,7 @@ class MiniPlayerBar extends ConsumerWidget {
                   Text(
                     DurationFormatter.format(total),
                     style: AppTextStyles.labelSmall.copyWith(
-                      color: AppColors.darkOnSurfaceVariant,
+                      color: context.palette.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),

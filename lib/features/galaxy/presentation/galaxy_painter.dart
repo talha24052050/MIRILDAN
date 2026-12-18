@@ -22,6 +22,7 @@ class GalaxyPainter extends CustomPainter {
     required this.entries,
     required this.highlightedId,
     required this.animationValue,
+    this.starColor = Colors.white,
   });
 
   final List<Entry> entries;
@@ -29,6 +30,9 @@ class GalaxyPainter extends CustomPainter {
 
   // 0.0–1.0 arası değer — pulse animasyonu için
   final double animationValue;
+
+  // Arka plan yıldızlarının rengi — açık temalarda koyu ton kullanılır
+  final Color starColor;
 
   final List<GalaxyDotData> dots = [];
 
@@ -68,13 +72,15 @@ class GalaxyPainter extends CustomPainter {
       final r = rand.nextDouble() * 1.4 + 0.3;
       // Her yıldızın kendi fazı → birbirinden bağımsız titreşir
       final phase = rand.nextDouble() * math.pi * 2;
-      final twinkle = 0.3 + 0.7 * ((math.sin(animationValue * math.pi * 2 + phase) + 1) / 2);
+      final twinkle =
+          0.3 +
+          0.7 * ((math.sin(animationValue * math.pi * 2 + phase) + 1) / 2);
       final baseAlpha = rand.nextDouble() * 0.5 + 0.08;
 
       canvas.drawCircle(
         Offset(x, y),
         r,
-        Paint()..color = Colors.white.withValues(alpha: baseAlpha * twinkle),
+        Paint()..color = starColor.withValues(alpha: baseAlpha * twinkle),
       );
     }
   }
@@ -148,5 +154,6 @@ class GalaxyPainter extends CustomPainter {
   bool shouldRepaint(GalaxyPainter old) =>
       old.entries != entries ||
       old.highlightedId != highlightedId ||
-      old.animationValue != animationValue;
+      old.animationValue != animationValue ||
+      old.starColor != starColor;
 }

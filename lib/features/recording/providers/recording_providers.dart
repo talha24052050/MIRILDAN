@@ -69,7 +69,7 @@ class RecordingController extends _$RecordingController {
 
     final path = await _service?.stop();
     if (path == null) {
-      state = const RecordingState.error('Kayıt tamamlanamadı.');
+      state = const RecordingState.error('recording-stop-failed');
       return null;
     }
 

@@ -5,6 +5,10 @@ import 'package:sqflite/sqflite.dart';
 class DatabaseService {
   DatabaseService._();
 
+  // v1: entries + earned_badges
+  // v2: entries.play_count
+  static const int schemaVersion = 2;
+
   static Database? _db;
 
   static Database get db {
@@ -18,15 +22,22 @@ class DatabaseService {
     if (_db != null) return;
     final dir = await getApplicationDocumentsDirectory();
     final path = join(dir.path, 'mirildan.db');
-    _db = await openDatabase(path, version: 1, onCreate: _onCreate);
+    _db = await openDatabase(
+      path,
+      version: schemaVersion,
+      onCreate: _onCreate,
+      onUpgrade: _onUpgrade,
+    );
   }
 
-  static Future<void> initInMemory() async {
+  /// Testler için: bellek içi ya da verilen yoldaki veritabanını açar.
+  static Future<void> initInMemory({String path = inMemoryDatabasePath}) async {
     if (_db != null) return;
     _db = await openDatabase(
-      inMemoryDatabasePath,
-      version: 1,
+      path,
+      version: schemaVersion,
       onCreate: _onCreate,
+      onUpgrade: _onUpgrade,
     );
   }
 
@@ -40,7 +51,8 @@ class DatabaseService {
         audio_path TEXT,
         audio_duration_ms INTEGER,
         text TEXT,
-        note TEXT
+        note TEXT,
+        play_count INTEGER NOT NULL DEFAULT 0
       )
     ''');
 
@@ -51,6 +63,19 @@ class DatabaseService {
         earned_at INTEGER NOT NULL
       )
     ''');
+  }
+
+  // Eski sürümden gelen kullanıcıların verisini koruyarak şemayı günceller.
+  static Future<void> _onUpgrade(
+    Database db,
+    int oldVersion,
+    int newVersion,
+  ) async {
+    if (oldVersion < 2) {
+      await db.execute(
+        'ALTER TABLE entries ADD COLUMN play_count INTEGER NOT NULL DEFAULT 0',
+      );
+    }
   }
 
   static Future<void> close() async {

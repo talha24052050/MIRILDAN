@@ -6,12 +6,14 @@ import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/constants/emotion_colors.dart';
 import '../../../../core/localization/l10n_extensions.dart';
+import '../../../../core/providers/entries_providers.dart';
 import '../../../../core/utils/duration_formatter.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
 import '../../../../data/models/entry.dart';
 import '../../../../data/repositories/entry_repository.dart';
 import '../../../../data/services/audio_file_service.dart';
 import '../../providers/list_view_providers.dart';
+import '../../../../core/theme/app_palette.dart';
 
 class EntryListTile extends ConsumerWidget {
   const EntryListTile({super.key, required this.entry});
@@ -30,6 +32,10 @@ class EntryListTile extends ConsumerWidget {
       background: _DismissBackground(),
       confirmDismiss: (_) => _confirmDelete(context),
       onDismissed: (_) async {
+        // Önce senkron gizle: Dismissible kaydırıldığı karede ağaçtan çıkmalı.
+        final hidden = ref.read(hiddenEntryIdsProvider.notifier);
+        final revision = ref.read(entriesRevisionProvider.notifier);
+        hidden.hide(entry.id);
         if (isCurrentEntry) {
           await ref.read(playerProvider.notifier).stop();
         }
@@ -37,7 +43,7 @@ class EntryListTile extends ConsumerWidget {
           await AudioFileService.delete(entry.audioPath!);
         }
         await EntryRepository().delete(entry.id);
-        ref.invalidate(filteredEntriesProvider);
+        revision.bump();
       },
       child: InkWell(
         onTap: _hasAudio
@@ -77,14 +83,14 @@ class EntryListTile extends ConsumerWidget {
                               size: AppSize.iconSizeSm,
                               color: isCurrentEntry
                                   ? emotionColor.color
-                                  : AppColors.darkOnSurfaceVariant,
+                                  : context.palette.onSurfaceVariant,
                             ),
                           ),
                         Expanded(
                           child: Text(
                             _contentPreview,
                             style: AppTextStyles.bodyMedium.copyWith(
-                              color: AppColors.darkOnSurface,
+                              color: context.palette.onSurface,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -98,7 +104,7 @@ class EntryListTile extends ConsumerWidget {
                         child: Text(
                           entry.note!,
                           style: AppTextStyles.bodySmall.copyWith(
-                            color: AppColors.darkOnSurfaceVariant,
+                            color: context.palette.onSurfaceVariant,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -111,7 +117,7 @@ class EntryListTile extends ConsumerWidget {
               Text(
                 _timeLabel(entry.createdAt),
                 style: AppTextStyles.labelSmall.copyWith(
-                  color: AppColors.darkOnSurfaceVariant,
+                  color: context.palette.onSurfaceVariant,
                 ),
               ),
             ],

@@ -41,9 +41,22 @@ class AuthActionLoading extends AuthActionState {}
 
 class AuthActionSuccess extends AuthActionState {}
 
+/// Hata türü; metin arayüzde seçili dile göre seçilir.
+enum AuthErrorKind {
+  googleAborted,
+  googleFailed,
+  userNotFound,
+  wrongPassword,
+  emailInUse,
+  invalidEmail,
+  weakPassword,
+  network,
+  generic,
+}
+
 class AuthActionError extends AuthActionState {
-  AuthActionError(this.message);
-  final String message;
+  AuthActionError(this.kind);
+  final AuthErrorKind kind;
 }
 
 @riverpod
@@ -79,36 +92,22 @@ class AuthNotifier extends _$AuthNotifier {
     }
   }
 
-  String _mapCode(String code) {
-    switch (code) {
-      case 'google-sign-in-aborted':
-        return 'Google girişi iptal edildi.';
-      case 'google-no-id-token':
-        return 'Google kimlik doğrulaması başarısız oldu.';
-      default:
-        return 'Bir sorun oluştu, tekrar dener misin?';
-    }
-  }
+  AuthErrorKind _mapCode(String code) => switch (code) {
+    'google-sign-in-aborted' => AuthErrorKind.googleAborted,
+    'google-no-id-token' => AuthErrorKind.googleFailed,
+    _ => AuthErrorKind.generic,
+  };
 
-  String _mapFirebaseError(Object e) {
-    if (e is FirebaseAuthException) {
-      switch (e.code) {
-        case 'user-not-found':
-          return 'Bu e-posta ile kayıtlı hesap bulunamadı.';
-        case 'wrong-password':
-          return 'Hatalı şifre. Tekrar dener misin?';
-        case 'email-already-in-use':
-          return 'Bu e-posta adresi zaten kullanımda.';
-        case 'invalid-email':
-          return 'Geçerli bir e-posta adresi gir.';
-        case 'weak-password':
-          return 'Şifre çok zayıf. En az 6 karakter kullan.';
-        case 'network-request-failed':
-          return 'İnternet bağlantısı yok. Tekrar dener misin?';
-        default:
-          return 'Bir sorun oluştu, tekrar dener misin?';
-      }
-    }
-    return 'Bir sorun oluştu, tekrar dener misin?';
+  AuthErrorKind _mapFirebaseError(Object e) {
+    if (e is! FirebaseAuthException) return AuthErrorKind.generic;
+    return switch (e.code) {
+      'user-not-found' => AuthErrorKind.userNotFound,
+      'wrong-password' => AuthErrorKind.wrongPassword,
+      'email-already-in-use' => AuthErrorKind.emailInUse,
+      'invalid-email' => AuthErrorKind.invalidEmail,
+      'weak-password' => AuthErrorKind.weakPassword,
+      'network-request-failed' => AuthErrorKind.network,
+      _ => AuthErrorKind.generic,
+    };
   }
 }

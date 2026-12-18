@@ -7,6 +7,36 @@ Format: [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/)
 
 ## [Unreleased]
 
+## Aşama 14 — Stabilizasyon ve PRD Eksiklerinin Tamamlanması
+
+**Branch:** `fix/stabilize-and-complete` | **Tarih:** Aralık 2026
+
+### Düzeltildi
+- **Temalar:** Ekranlar sabit koyu renk kullanıyordu; seçilen tema (Beyaz Minimal, Kağıt vb.) artık tüm ekranlara uygulanıyor (`AppPalette`)
+- **Tüm Verileri Sil:** Yalnızca tercihleri siliyordu; artık kayıtlar, ses dosyaları, rozetler, tercihler ve zamanlanmış bildirimler de siliniyor
+- **Listede kaydırarak silme:** Silinen satır ağaçta kalıp hataya yol açıyordu; satır artık anında gizleniyor
+- **Galaksi:** Kaydırma/yakınlaştırma sırasında detay sayfası yanlışlıkla açılıyordu (`onTapDown` → `onTapUp`); kapanmış ekranda `setState` çağrısı engellendi
+- **Ekranlar arası yenileme:** Kayıt eklenince/silinince liste ve galaksi ortak `entriesRevisionProvider` ile birlikte yenileniyor
+- **Dil:** Uygulama ilk açılışta cihaz dilini seçiyor (TR değilse EN); tema ve dil ilk karede doğru yükleniyor (açılışta yanıp sönme yok)
+- **Çeviri eksikleri:** Giriş hataları, bildirim metinleri, sayfa bulunamadı ekranı, renk adları ve tarih biçimleri artık seçili dilde; İngilizcede tarihler Türkçe çıkmıyor; Türkçe büyük harf (i → İ) düzeltildi
+- **Bildirimler:** Android 13+ için `POST_NOTIFICATIONS`, yeniden başlatma sonrası için `RECEIVE_BOOT_COMPLETED` ve alıcılar eklendi; izin verilmezse anahtar geri kapanıyor; saat `20:05` biçiminde kaydediliyor
+- **Kayıt hatası:** Ses kaydı başarısız olunca kullanıcıya nazik bir mesaj gösteriliyor
+- Kullanılmayan `/entry/:id` yer tutucu rotası kaldırıldı; uygulama adı cihazda "Mırıldan" olarak görünüyor
+
+### Eklendi (PRD MVP)
+- Detay sayfasında **dinle/duraklat** ve **dinlenme sayısı** (`play_count`, şema v2 + veri kaybetmeyen geçiş)
+- Detay sayfasında **rengi sonradan değiştirme**; galakside noktaya **uzun basınca** da aynı sayfa açılıyor
+- Listede **karışık dinleme** (ses kayıtları rastgele sırayla art arda)
+- **Zaman filtresi** (bugün / bu hafta / bu ay) listede ve galakside; galaksiye filtre sayfası
+- **Karışık kayıt:** Ses kaydına birkaç kelime eklenince kayıt "karışık" olarak saklanıyor
+- Ayarlarda **tarih gösterimi** tercihi (kesin / göreceli / ay bazlı)
+- Ayarlarda **minimal istatistik** (toplam kayıt, renk dağılımı)
+- **JSON dışa aktarma** (ses dosyaları hariç) paylaşım sayfasıyla
+- **Gizli rozetler (Aşama 11):** 8 rozet, streak yok; kazanılınca nazik bir bildirim, Ayarlar'da liste
+
+### Testler
+- 71 → 99 test: şema geçişi, repository ek işlemleri, rozet kuralları, tarih biçimleri, zaman filtresi, karışık dinleme, yeni ekran davranışları
+
 ## Aşama 13 — Çok Dilli Destek + Tablet Optimizasyonu + Son Cilalama
 
 **Branch:** `feature/phase-13-polish` | **Tarih:** Nisan 2026

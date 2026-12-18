@@ -341,4 +341,199 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appVersion => 'Mırıldan v1.0';
+
+  @override
+  String get errorPageNotFound => 'Sayfa bulunamadı.';
+
+  @override
+  String get notifChannelName => 'Günlük hatırlatma';
+
+  @override
+  String get notifChannelDescription =>
+      'Mırıldan\'ın nazik günlük hatırlatmaları';
+
+  @override
+  String get notifReminderBody =>
+      'Bugün bir şey hissettiysen, bırakmak için buradayız. 🌙';
+
+  @override
+  String get authErrorGoogleAborted => 'Google girişi iptal edildi.';
+
+  @override
+  String get authErrorGoogleFailed =>
+      'Google kimlik doğrulaması başarısız oldu.';
+
+  @override
+  String get authErrorUserNotFound =>
+      'Bu e-posta ile kayıtlı hesap bulunamadı.';
+
+  @override
+  String get authErrorWrongPassword => 'Hatalı şifre. Tekrar dener misin?';
+
+  @override
+  String get authErrorEmailInUse => 'Bu e-posta adresi zaten kullanımda.';
+
+  @override
+  String get authErrorInvalidEmail => 'Geçerli bir e-posta adresi gir.';
+
+  @override
+  String get authErrorWeakPassword =>
+      'Şifre çok zayıf. En az 6 karakter kullan.';
+
+  @override
+  String get authErrorNetwork => 'İnternet bağlantısı yok. Tekrar dener misin?';
+
+  @override
+  String get authErrorGeneric => 'Bir sorun oluştu, tekrar dener misin?';
+
+  @override
+  String get recordMixedHint => 'Sesine birkaç kelime eklemek ister misin?';
+
+  @override
+  String get periodToday => 'Bugün';
+
+  @override
+  String get periodWeek => 'Bu hafta';
+
+  @override
+  String get periodMonth => 'Bu ay';
+
+  @override
+  String get filterTitle => 'Filtrele';
+
+  @override
+  String get filterClear => 'Filtreyi temizle';
+
+  @override
+  String get shuffleEmpty => 'Karıştırılacak ses kaydı yok.';
+
+  @override
+  String get detailPlay => 'Dinle';
+
+  @override
+  String get detailPause => 'Duraklat';
+
+  @override
+  String detailPlayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kez dinlendi',
+      zero: 'Henüz dinlenmedi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dateJustNow => 'Az önce';
+
+  @override
+  String dateMinutesAgo(int count) {
+    return '$count dk önce';
+  }
+
+  @override
+  String dateHoursAgo(int count) {
+    return '$count saat önce';
+  }
+
+  @override
+  String dateDaysAgo(int count) {
+    return '$count gün önce';
+  }
+
+  @override
+  String get settingsStatsSection => 'İstatistik';
+
+  @override
+  String settingsStatsTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count an yakaladın',
+      zero: 'Henüz bir an yakalamadın',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsExportSubtitle =>
+      'Kayıtların JSON dosyası olarak (ses dosyaları hariç)';
+
+  @override
+  String get settingsExportEmpty => 'Dışa aktarılacak kayıt yok.';
+
+  @override
+  String get settingsDeleteAllDone => 'Tüm veriler silindi.';
+
+  @override
+  String get settingsBadgesSection => 'Rozetler';
+
+  @override
+  String get badgesNoneYet =>
+      'Rozetler gizli; kayıt yaptıkça kendiliğinden ortaya çıkar.';
+
+  @override
+  String badgesHiddenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rozet daha gizli.',
+      zero: 'Tüm rozetleri keşfettin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String badgeEarned(String name) {
+    return 'Yeni bir rozet keşfettin: $name';
+  }
+
+  @override
+  String get badgeFirstWhisperTitle => 'İlk Fısıltı';
+
+  @override
+  String get badgeFirstWhisperDesc => 'İlk anını yakaladın.';
+
+  @override
+  String get badgeTenMomentsTitle => 'On An';
+
+  @override
+  String get badgeTenMomentsDesc => 'On anı yakaladın.';
+
+  @override
+  String get badgeFiftyMomentsTitle => 'Elli An';
+
+  @override
+  String get badgeFiftyMomentsDesc => 'Elli anı yakaladın.';
+
+  @override
+  String get badgeRainbowTitle => 'Gökkuşağı';
+
+  @override
+  String get badgeRainbowDesc => 'Sekiz rengin hepsini kullandın.';
+
+  @override
+  String get badgeNightOwlTitle => 'Gece Kuşu';
+
+  @override
+  String get badgeNightOwlDesc => 'Gece yarısından sonra bir an bıraktın.';
+
+  @override
+  String get badgeEarlyBirdTitle => 'Erkenci';
+
+  @override
+  String get badgeEarlyBirdDesc => 'Güne bir anla başladın.';
+
+  @override
+  String get badgeWelcomeBackTitle => 'Tekrar Merhaba';
+
+  @override
+  String get badgeWelcomeBackDesc => 'Bir aradan sonra yeniden buradasın.';
+
+  @override
+  String get badgeBothWaysTitle => 'Hem Ses Hem Söz';
+
+  @override
+  String get badgeBothWaysDesc => 'Sesini ve sözünü bir arada bıraktın.';
 }

@@ -111,14 +111,10 @@ class _RecordButtonState extends State<RecordButton>
                 ),
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 180),
-                  transitionBuilder: (child, anim) => ScaleTransition(
-                    scale: anim,
-                    child: child,
-                  ),
+                  transitionBuilder: (child, anim) =>
+                      ScaleTransition(scale: anim, child: child),
                   child: Icon(
-                    widget.isRecording
-                        ? Icons.stop_rounded
-                        : Icons.mic_rounded,
+                    widget.isRecording ? Icons.stop_rounded : Icons.mic_rounded,
                     key: ValueKey(widget.isRecording),
                     color: Colors.white,
                     size: AppSize.iconSizeLg,
