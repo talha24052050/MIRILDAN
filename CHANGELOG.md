@@ -7,6 +7,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/)
 
 ## [Unreleased]
 
+## Google ile Giriş Hazırlığı
+
+**Branch:** `feature/google-sign-in` | **Tarih:** Aralık 2026
+
+### Değişenler
+- `auth_service.dart`: google_sign_in v7 için `initialize()` eklendi (önceden eksikti, giriş her zaman hata veriyordu); iptal ve hata kodları ayrıldı; Firebase yapılandırılmamışken çökmeden "yapılandırılmadı" hatası veriyor
+- Yeni hata metni `authErrorNotConfigured` (tr/en); `invalid-credential` hatalı şifre olarak gösteriliyor
+- Android: `google-services.json` varsa Google Services eklentisi uygulanıyor; `android/key.properties` varsa release sabit anahtarla imzalanıyor
+- GitHub Actions: `GOOGLE_SERVICES_JSON` ve imza anahtarı sırları tanımlıysa derlemeye ekleniyor, anahtarın SHA-1'i günlüğe yazılıyor
+- `test/features/auth/auth_service_test.dart`: 4 test
+
 ## Aşama 14 — Stabilizasyon ve PRD Eksiklerinin Tamamlanması
 
 **Branch:** `fix/stabilize-and-complete` | **Tarih:** Aralık 2026

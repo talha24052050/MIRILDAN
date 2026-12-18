@@ -112,6 +112,7 @@
   "notifChannelName": "Daily reminder",
   "notifChannelDescription": "Gentle daily reminders from Mırıldan",
   "notifReminderBody": "If you felt something today, we're here when you want to leave it. 🌙",
+  "authErrorNotConfigured": "Sign-in isn't available in this build yet. You can continue as a guest.",
   "authErrorGoogleAborted": "Google sign-in was cancelled.",
   "authErrorGoogleFailed": "Google authentication failed.",
   "authErrorUserNotFound": "No account found with this email.",

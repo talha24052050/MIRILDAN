@@ -285,6 +285,7 @@ class _SocialButton extends StatelessWidget {
 }
 
 String _errorText(AppLocalizations l10n, AuthErrorKind kind) => switch (kind) {
+  AuthErrorKind.notConfigured => l10n.authErrorNotConfigured,
   AuthErrorKind.googleAborted => l10n.authErrorGoogleAborted,
   AuthErrorKind.googleFailed => l10n.authErrorGoogleFailed,
   AuthErrorKind.userNotFound => l10n.authErrorUserNotFound,

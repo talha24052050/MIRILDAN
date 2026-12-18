@@ -770,6 +770,12 @@ abstract class AppLocalizations {
   /// **'Bugün bir şey hissettiysen, bırakmak için buradayız. 🌙'**
   String get notifReminderBody;
 
+  /// No description provided for @authErrorNotConfigured.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap girişi bu sürümde henüz açık değil. Misafir olarak devam edebilirsin.'**
+  String get authErrorNotConfigured;
+
   /// No description provided for @authErrorGoogleAborted.
   ///
   /// In tr, this message translates to:

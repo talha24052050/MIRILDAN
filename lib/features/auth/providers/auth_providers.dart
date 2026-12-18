@@ -43,6 +43,7 @@ class AuthActionSuccess extends AuthActionState {}
 
 /// Hata türü; metin arayüzde seçili dile göre seçilir.
 enum AuthErrorKind {
+  notConfigured,
   googleAborted,
   googleFailed,
   userNotFound,
@@ -93,8 +94,9 @@ class AuthNotifier extends _$AuthNotifier {
   }
 
   AuthErrorKind _mapCode(String code) => switch (code) {
+    'not-configured' => AuthErrorKind.notConfigured,
     'google-sign-in-aborted' => AuthErrorKind.googleAborted,
-    'google-no-id-token' => AuthErrorKind.googleFailed,
+    'google-failed' || 'google-no-id-token' => AuthErrorKind.googleFailed,
     _ => AuthErrorKind.generic,
   };
 
@@ -102,7 +104,7 @@ class AuthNotifier extends _$AuthNotifier {
     if (e is! FirebaseAuthException) return AuthErrorKind.generic;
     return switch (e.code) {
       'user-not-found' => AuthErrorKind.userNotFound,
-      'wrong-password' => AuthErrorKind.wrongPassword,
+      'wrong-password' || 'invalid-credential' => AuthErrorKind.wrongPassword,
       'email-already-in-use' => AuthErrorKind.emailInUse,
       'invalid-email' => AuthErrorKind.invalidEmail,
       'weak-password' => AuthErrorKind.weakPassword,

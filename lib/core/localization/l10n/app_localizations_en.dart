@@ -356,6 +356,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'If you felt something today, we\'re here when you want to leave it. 🌙';
 
   @override
+  String get authErrorNotConfigured =>
+      'Sign-in isn\'t available in this build yet. You can continue as a guest.';
+
+  @override
   String get authErrorGoogleAborted => 'Google sign-in was cancelled.';
 
   @override
